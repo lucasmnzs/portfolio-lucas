@@ -213,12 +213,46 @@ section[id]{scroll-margin-top:76px;}
 
 /* projects */
 .proj{border-top:1px solid var(--rule);}
-.proj-item{
-  display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(1.25rem,4vw,3.5rem);
-  padding-block:clamp(2rem,4vw,2.9rem);border-bottom:1px solid var(--rule);
+
+/* ---------- projetos recolhíveis ---------- */
+.proj-h{margin:0;}
+.proj-toggle{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:1.5rem;
+  width:100%;background:none;border:0;padding:1.6rem 0 .9rem;cursor:pointer;text-align:left;
+  font:inherit;color:inherit;
 }
-@media(max-width:860px){.proj-item{grid-template-columns:1fr;gap:1rem;}}
-.proj-item h3{font-size:clamp(1.3rem,2.4vw,1.75rem);letter-spacing:-0.03em;margin-bottom:.7rem;}
+.proj-tt{
+  font-family:var(--sans);font-weight:800;letter-spacing:-0.03em;line-height:1.15;
+  font-size:clamp(1.3rem,2.4vw,1.75rem);color:var(--ink);
+  border-bottom:2px solid transparent;transition:border-color .18s ease;
+}
+.proj-toggle:hover .proj-tt{border-bottom-color:var(--accent);}
+.chev{
+  flex:none;width:34px;height:34px;margin-top:.2rem;border-radius:50%;
+  border:1.5px solid var(--rule);display:grid;place-items:center;
+  transition:transform .3s cubic-bezier(.22,.8,.3,1),border-color .18s ease,background .18s ease;
+}
+.chev::before{
+  content:"";width:9px;height:9px;border-right:2px solid var(--blue);border-bottom:2px solid var(--blue);
+  transform:rotate(45deg) translate(-2px,-2px);
+}
+.proj-toggle:hover .chev{border-color:var(--accent);background:rgba(217,119,87,.08);}
+.proj-item.is-open .chev{transform:rotate(180deg);}
+.proj-meta{padding-bottom:1.5rem;}
+.proj-meta .repo{margin-top:.75rem;}
+.proj-fold{
+  display:grid;grid-template-rows:0fr;visibility:hidden;
+  transition:grid-template-rows .32s cubic-bezier(.22,.8,.3,1),visibility .32s;
+}
+.proj-item.is-open .proj-fold{grid-template-rows:1fr;visibility:visible;}
+.proj-inner{overflow:hidden;min-height:0;}
+.proj-inner .par{padding-bottom:1.9rem;max-width:920px;}
+@media(max-width:860px){
+  .proj-toggle{gap:1rem;}
+  .chev{width:30px;height:30px;}
+}
+
+.proj-item{display:block;border-bottom:1px solid var(--rule);}
 .proj-tags{display:flex;flex-wrap:wrap;gap:.4rem;}
 .proj-tags span{
   font-family:var(--sans);font-size:.75rem;font-weight:600;color:var(--blue);
@@ -485,14 +519,21 @@ body.lb-lock{overflow:hidden;}
     <div class="proj">
 
       <article class="proj-item">
-        <div>
-          <h3>Previsão de reinternação hospitalar em 30 dias</h3>
+        <h3 class="proj-h">
+          <button class="proj-toggle" type="button" aria-expanded="false" aria-controls="pj1">
+            <span class="proj-tt">Previsão de reinternação hospitalar em 30 dias</span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="proj-meta">
           <div class="proj-tags"><span>Python</span><span>LightGBM</span><span>API em produção</span><span>MBA — TripleTen</span></div>
           <a class="repo" href="https://github.com/lucasmnzs/Projeto-final-MBA" target="_blank" rel="noopener">Ver código no GitHub</a>
           <a class="repo" href="https://reinternacao-diabetes-api.onrender.com/docs" target="_blank" rel="noopener">Testar a API no ar</a>
           <p class="repo-note">A API roda em servidor gratuito e hiberna: a primeira chamada leva cerca de um minuto para acordar.</p>
         </div>
-        <dl class="par">
+        <div class="proj-fold" id="pj1">
+          <div class="proj-inner">
+            <dl class="par">
           <dt>Problema</dt>
           <dd>Reinternação em até 30 dias custa caro ao hospital e sinaliza falha na transição de cuidado. A pergunta é quem vai voltar — e ela só é útil se for respondida no momento da alta, enquanto ainda dá para agir.</dd>
           <dt>Abordagem</dt>
@@ -500,15 +541,24 @@ body.lb-lock{overflow:hidden;}
           <dt>Resultado</dt>
           <dd class="out">Acompanhando 15,4% das altas, o modelo alcança 30,9% de quem reinternaria, com precisão de 22,9% — o dobro da taxa base. Resultado líquido de US$ 27 mil por mil altas, ROI de 39%, positivo em 25 dos 27 cenários de sensibilidade.</dd>
         </dl>
+          </div>
+        </div>
       </article>
 
       <article class="proj-item">
-        <div>
-          <h3>Detecção de câncer de mama com SVM</h3>
+        <h3 class="proj-h">
+          <button class="proj-toggle" type="button" aria-expanded="false" aria-controls="pj2">
+            <span class="proj-tt">Detecção de câncer de mama com SVM</span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="proj-meta">
           <div class="proj-tags"><span>R</span><span>Machine Learning</span><span>TCC — UnB</span></div>
           <a class="repo" href="https://github.com/lucasmnzs/tcc-R-code" target="_blank" rel="noopener">Ver código no GitHub</a>
         </div>
-        <dl class="par">
+        <div class="proj-fold" id="pj2">
+          <div class="proj-inner">
+            <dl class="par">
           <dt>Problema</dt>
           <dd>Falso positivo em triagem diagnóstica custa caro: gera procedimento desnecessário, ansiedade no paciente e desperdício de recurso clínico.</dd>
           <dt>Abordagem</dt>
@@ -516,14 +566,23 @@ body.lb-lock{overflow:hidden;}
           <dt>Resultado</dt>
           <dd class="out">Redução de falsos positivos com ganho de acurácia diagnóstica — trabalho de conclusão do bacharelado em Estatística na UnB.</dd>
         </dl>
+          </div>
+        </div>
       </article>
 
       <article class="proj-item">
-        <div>
-          <h3>Análise financeira de projeto de investimento em saúde</h3>
+        <h3 class="proj-h">
+          <button class="proj-toggle" type="button" aria-expanded="false" aria-controls="pj3">
+            <span class="proj-tt">Análise financeira de projeto de investimento em saúde</span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="proj-meta">
           <div class="proj-tags"><span>Valuation</span><span>Viabilidade</span><span>C-level</span></div>
         </div>
-        <dl class="par">
+        <div class="proj-fold" id="pj3">
+          <div class="proj-inner">
+            <dl class="par">
           <dt>Problema</dt>
           <dd>Stakeholders internacionais precisavam de base financeira sólida para avaliar um ativo de saúde — sem margem para estimativa frouxa.</dd>
           <dt>Abordagem</dt>
@@ -531,14 +590,23 @@ body.lb-lock{overflow:hidden;}
           <dt>Resultado</dt>
           <dd class="out">O projeto foi adquirido em uma transação de US$ 54 milhões.</dd>
         </dl>
+          </div>
+        </div>
       </article>
 
       <article class="proj-item">
-        <div>
-          <h3>Pipeline financeiro e gestão de contratos em Streamlit</h3>
+        <h3 class="proj-h">
+          <button class="proj-toggle" type="button" aria-expanded="false" aria-controls="pj4">
+            <span class="proj-tt">Pipeline financeiro e gestão de contratos em Streamlit</span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="proj-meta">
           <div class="proj-tags"><span>Python</span><span>Streamlit</span><span>Funil comercial</span><span>Rateio de custo</span></div>
         </div>
-        <dl class="par">
+        <div class="proj-fold" id="pj4">
+          <div class="proj-inner">
+            <dl class="par">
           <dt>Problema</dt>
           <dd>O funil comercial e a saúde financeira dos contratos viviam em planilhas espalhadas. Ninguém enxergava o caminho inteiro: da oportunidade que ainda nem virou demanda até quanto custa cada pessoa alocada no projeto já em entrega.</dd>
           <dt>Abordagem</dt>
@@ -546,15 +614,24 @@ body.lb-lock{overflow:hidden;}
           <dt>Resultado</dt>
           <dd class="out">A diretoria passou a ver funil, prazo e margem no mesmo lugar, com o custo por pessoa cruzado com a receita de cada contrato — e a rotina de consolidação manual saiu do caminho.</dd>
         </dl>
+          </div>
+        </div>
       </article>
 
       <article class="proj-item">
-        <div>
-          <h3>Gestão de projetos em empresas de energia</h3>
+        <h3 class="proj-h">
+          <button class="proj-toggle" type="button" aria-expanded="false" aria-controls="pj5">
+            <span class="proj-tt">Gestão de projetos em empresas de energia</span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="proj-meta">
           <div class="proj-tags"><span>Power BI</span><span>Python</span><span>SQL</span><span>Gestão de portfólio</span><span>Governança de KPI</span></div>
           <button class="repo lb-open" type="button" data-galeria="energia">Ver painéis</button>
         </div>
-        <dl class="par">
+        <div class="proj-fold" id="pj5">
+          <div class="proj-inner">
+            <dl class="par">
           <dt>Problema</dt>
           <dd>Operações bilionárias tomando decisão com número espalhado em planilha, sem indicador único em que todo mundo confiasse.</dd>
           <dt>Abordagem</dt>
@@ -562,15 +639,24 @@ body.lb-lock{overflow:hidden;}
           <dt>Resultado</dt>
           <dd class="out">Monitoramento operacional e financeiro em uso contínuo por companhias de energia de grande porte, com o portfólio de contratos e os indicadores financeiros na mesma tela.</dd>
         </dl>
+          </div>
+        </div>
       </article>
 
       <article class="proj-item">
-        <div>
-          <h3>Painel de desenvolvimento dos municípios do Ceará</h3>
+        <h3 class="proj-h">
+          <button class="proj-toggle" type="button" aria-expanded="false" aria-controls="pj6">
+            <span class="proj-tt">Painel de desenvolvimento dos municípios do Ceará</span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="proj-meta">
           <div class="proj-tags"><span>Setor público</span><span>Power BI</span><span>Índice composto</span><span>Plano de ação</span></div>
           <button class="repo lb-open" type="button" data-galeria="ceara">Ver painéis</button>
         </div>
-        <dl class="par">
+        <div class="proj-fold" id="pj6">
+          <div class="proj-inner">
+            <dl class="par">
           <dt>Problema</dt>
           <dd>O estado acompanhava o desenvolvimento dos seus municípios sem leitura comparável entre eles. Faltava ver onde cada um estava, em que dimensão estava atrasado e qual era o próximo passo — e nota solta, sem caminho, vira cobrança em vez de direção.</dd>
           <dt>Abordagem</dt>
@@ -578,14 +664,23 @@ body.lb-lock{overflow:hidden;}
           <dt>Resultado</dt>
           <dd class="out">Gestores passaram a comparar municípios em bases iguais e a sair do diagnóstico para a rota: cada município com seu próprio caminho de melhoria, em vez de um ranking sem desdobramento.</dd>
         </dl>
+          </div>
+        </div>
       </article>
 
       <article class="proj-item">
-        <div>
-          <h3>Acesso a dados analíticos por linguagem natural</h3>
+        <h3 class="proj-h">
+          <button class="proj-toggle" type="button" aria-expanded="false" aria-controls="pj7">
+            <span class="proj-tt">Acesso a dados analíticos por linguagem natural</span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="proj-meta">
           <div class="proj-tags"><span>IA generativa</span><span>LLM / MCP</span><span>Python</span></div>
         </div>
-        <dl class="par">
+        <div class="proj-fold" id="pj7">
+          <div class="proj-inner">
+            <dl class="par">
           <dt>Problema</dt>
           <dd>Toda pergunta de negócio virava chamado para o time de dados. O gargalo não era o dado — era o caminho até ele.</dd>
           <dt>Abordagem</dt>
@@ -593,6 +688,8 @@ body.lb-lock{overflow:hidden;}
           <dt>Resultado</dt>
           <dd class="out">Acesso à informação analítica automatizado, liberando o time técnico para trabalho de modelagem.</dd>
         </dl>
+          </div>
+        </div>
       </article>
 
     </div>
@@ -777,6 +874,18 @@ body.lb-lock{overflow:hidden;}
   </div>
 </footer>
 
+
+
+<script>
+(function(){
+  document.querySelectorAll(".proj-toggle").forEach(function(b){
+    b.addEventListener("click", function(){
+      var art=b.closest(".proj-item"), aberto=art.classList.toggle("is-open");
+      b.setAttribute("aria-expanded", aberto ? "true" : "false");
+    });
+  });
+})();
+</script>
 
 <!-- ====== GALERIA EM POP-UP ====== -->
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>

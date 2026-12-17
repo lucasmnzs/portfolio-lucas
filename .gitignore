@@ -1,5 +1,16 @@
-﻿venv/
-.venv/
-__pycache__/
-*.pyc
-.env
+# Capturas sem tarja — NUNCA versionar.
+# O histórico do git é permanente: um print com dado de cliente commitado
+# continua recuperável mesmo depois de apagado em commits seguintes.
+originais/
+*-original.*
+*-sem-tarja.*
+*.psd
+*.xcf
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Netlify
+.netlify/
