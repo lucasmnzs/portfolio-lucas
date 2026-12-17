@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lucas Menezes | Cientista e Engenheiro de Dados</title>
+<meta name="description" content="Cientista e engenheiro de dados, estatístico, com 7+ anos em consultoria, energia, governo e saúde. Pipelines em Airflow, machine learning e dashboards executivos.">
+<meta name="theme-color" content="#15283D">
+<meta property="og:title" content="Lucas Menezes | Cientista e Engenheiro de Dados">
+<meta property="og:description" content="Cientista e engenheiro de dados com 7+ anos transformando problemas ambíguos de negócio em decisão apoiada por dados.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+
+<style>
+/* Fontes hospedadas no próprio site — nenhuma dependência externa */
+@font-face{font-family:"Libre Franklin";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/libre-franklin-latin-400-normal.woff2") format("woff2");}
+@font-face{font-family:"Libre Franklin";font-style:normal;font-weight:600;font-display:swap;src:url("fonts/libre-franklin-latin-600-normal.woff2") format("woff2");}
+@font-face{font-family:"Libre Franklin";font-style:normal;font-weight:800;font-display:swap;src:url("fonts/libre-franklin-latin-800-normal.woff2") format("woff2");}
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/source-serif-4-latin-400-normal.woff2") format("woff2");}
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:600;font-display:swap;src:url("fonts/source-serif-4-latin-600-normal.woff2") format("woff2");}
+@font-face{font-family:"Source Serif 4";font-style:italic;font-weight:400;font-display:swap;src:url("fonts/source-serif-4-latin-400-italic.woff2") format("woff2");}
+
+:root{
+  /* azul tirado do fundo da foto; laranja como única cor de ação */
+  --ink:#15283D;
+  --ink-deep:#0D1B2A;
+  --paper:#EEF1F5;
+  --paper-pure:#F9FAFC;
+  --blue:#2E5A86;
+  --blue-light:#8FB3D4;
+  --accent:#D97757;
+  --accent-bright:#EC8F6B;
+  --accent-hover:#C4674A;
+  --rule:#D3DAE2;
+  --rule-dark:#2A4259;
+  --muted:#5A6B7D;
+  --muted-dark:#9DB0C4;
+
+  --sans:"Libre Franklin","Helvetica Neue",Arial,sans-serif;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+
+  --measure:62ch;
+  --gut:clamp(1.25rem,4vw,2.5rem);
+  --bay:clamp(4rem,9vw,7.5rem);
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;}
+}
+
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:1.0625rem;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+
+.wrap{width:min(1180px,100% - 2*var(--gut));margin-inline:auto;}
+
+h1,h2,h3,h4,.sans{font-family:var(--sans);}
+h1,h2,h3,h4{margin:0;line-height:1.1;letter-spacing:-0.02em;font-weight:800;}
+p{margin:0 0 1.1em;max-width:var(--measure);}
+a{color:inherit;}
+
+:focus-visible{outline:2.5px solid var(--blue);outline-offset:3px;border-radius:2px;}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(21,40,61,.94);
+  backdrop-filter:saturate(1.4) blur(10px);
+  border-bottom:1px solid var(--rule-dark);
+}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:60px;}
+.mark{font-family:var(--sans);font-weight:800;font-size:1rem;color:#fff;text-decoration:none;letter-spacing:-0.02em;}
+.mark span{color:var(--accent-bright);}
+.navlinks{display:flex;gap:1.6rem;align-items:center;}
+.navlinks a{
+  font-family:var(--sans);font-size:.875rem;font-weight:600;
+  color:var(--muted-dark);text-decoration:none;
+  padding:.25rem 0;border-bottom:1.5px solid transparent;
+}
+.navlinks a:hover{color:#fff;border-bottom-color:var(--blue-light);}
+@media(max-width:760px){.navlinks{display:none;}}
+
+/* ---------- hero ---------- */
+
+/* ---------- marca d'água: somatório com integral, em cromo ---------- */
+.hero{position:relative;overflow:hidden;}
+.hero-sigma{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  height:clamp(340px,97%,790px);width:auto;opacity:.5;
+  pointer-events:none;user-select:none;z-index:0;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(93deg,
+    rgba(21,40,61,.96) 0%, rgba(21,40,61,.90) 24%, rgba(21,40,61,.60) 36%,
+    rgba(21,40,61,.14) 44%, rgba(21,40,61,0) 52%);
+}
+.hero > .wrap{position:relative;z-index:2;}
+@media(prefers-reduced-motion:no-preference){
+  .hero-sigma{animation:surge 1.1s cubic-bezier(.22,.8,.3,1) both;}
+  @keyframes surge{from{opacity:0;transform:translate(-50%,-50%) scale(1.04);}
+                   to{opacity:.5;transform:translate(-50%,-50%) scale(1);}}
+}
+@media(max-width:900px){
+  .hero-sigma{left:80%;height:clamp(230px,44%,360px);opacity:.3;animation:none;}
+  .hero::before{background:linear-gradient(96deg,
+    rgba(21,40,61,.96) 0%, rgba(21,40,61,.92) 40%, rgba(21,40,61,.72) 62%,
+    rgba(21,40,61,.30) 80%, rgba(21,40,61,0) 96%);}
+}
+.hero{
+  background:var(--ink);
+  color:var(--paper-pure);
+  padding-block:clamp(3.5rem,8vw,6rem) clamp(4rem,9vw,7rem);
+  position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto 0 0 0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--blue-light),transparent);opacity:.5;
+}
+.hero-grid{display:grid;grid-template-columns:1.35fr .9fr;gap:clamp(2rem,5vw,4.5rem);align-items:start;}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;}}
+
+.hero h1{
+  font-size:clamp(2.6rem,6.4vw,4.5rem);
+  letter-spacing:-0.035em;line-height:1.02;margin-bottom:1.3rem;
+}
+.hero .role{
+  font-family:var(--sans);font-weight:600;
+  font-size:clamp(1rem,1.9vw,1.2rem);
+  color:var(--blue-light);margin-bottom:1.6rem;letter-spacing:-0.01em;
+}
+.hero .lede{
+  font-size:clamp(1.05rem,2vw,1.25rem);line-height:1.6;
+  color:#DCE5E4;max-width:46ch;margin-bottom:2.2rem;
+}
+.hero .lede em{font-style:italic;color:#fff;}
+
+.cta-row{display:flex;flex-wrap:wrap;gap:.85rem;}
+.btn{
+  font-family:var(--sans);font-weight:700;font-size:.95rem;
+  text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;
+  padding:.85rem 1.5rem;border-radius:3px;border:1.5px solid transparent;
+  transition:background .18s ease,color .18s ease,border-color .18s ease;
+}
+.btn-main{background:var(--accent);color:#1A1008;}
+.btn-main:hover{background:var(--accent-bright);}
+.btn-ghost{border-color:#43626B;color:var(--paper-pure);}
+.btn-ghost:hover{border-color:var(--blue-light);color:var(--blue-light);}
+.btn-solid{background:var(--accent);color:#1A1008;}
+.btn-solid:hover{background:var(--accent-hover);color:#fff;}
+.btn-outline{border-color:var(--ink);color:var(--ink);}
+.btn-outline:hover{background:var(--ink);color:var(--paper-pure);}
+
+/* ficha */
+.ficha{border:1px solid rgba(143,179,212,.28);background:rgba(13,24,38,.72);backdrop-filter:blur(10px) saturate(1.1);-webkit-backdrop-filter:blur(10px) saturate(1.1);padding:1.5rem 1.6rem;border-radius:4px;}
+.ficha-title{
+  font-family:var(--sans);font-size:.8rem;font-weight:700;color:var(--muted-dark);
+  padding-bottom:.75rem;border-bottom:1px solid var(--rule-dark);margin-bottom:.25rem;
+}
+.ficha dl{margin:0;}
+.ficha .row{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.8rem 0;border-bottom:1px solid rgba(42,69,79,.6);}
+.ficha .row:last-child{border-bottom:0;padding-bottom:0;}
+.ficha dt{font-family:var(--sans);font-size:.82rem;font-weight:600;color:var(--muted-dark);margin:0;}
+.ficha dd{
+  font-family:var(--sans);font-weight:800;font-size:1.3rem;margin:0;
+  color:#fff;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;text-align:right;
+}
+.ficha dd small{display:block;font-size:.72rem;font-weight:600;color:var(--muted-dark);letter-spacing:0;margin-top:.15rem;}
+.ficha dd .amb{color:var(--accent-bright);}
+
+@media(prefers-reduced-motion:no-preference){
+  .reveal{opacity:0;transform:translateY(14px);animation:rise .7s cubic-bezier(.22,.8,.3,1) forwards;}
+  .reveal:nth-child(1){animation-delay:.05s}
+  .d1{animation-delay:.12s}.d2{animation-delay:.22s}.d3{animation-delay:.34s}.d4{animation-delay:.46s}
+  @keyframes rise{to{opacity:1;transform:none;}}
+}
+
+/* ---------- stack strip ---------- */
+.strip{background:var(--ink-deep);color:var(--muted-dark);padding-block:1.6rem;}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:.55rem 1.4rem;align-items:center;justify-content:center;}
+.strip b{font-family:var(--sans);font-weight:700;font-size:.9rem;color:var(--paper-pure);letter-spacing:-0.01em;}
+.strip i{font-style:normal;font-family:var(--sans);font-size:.875rem;font-weight:500;}
+.strip .dot{width:3px;height:3px;border-radius:50%;background:var(--blue-light);opacity:.55;}
+
+/* ---------- sections ---------- */
+section{padding-block:var(--bay);}
+section[id]{scroll-margin-top:76px;}
+.sec-head{margin-bottom:clamp(2.2rem,5vw,3.5rem);}
+.sec-head h2{font-size:clamp(1.9rem,4vw,2.9rem);margin-bottom:.9rem;}
+.sec-head p{color:var(--muted);font-size:1.1rem;max-width:58ch;margin:0;}
+.sec-num{
+  font-family:var(--sans);font-weight:700;font-size:.8rem;color:var(--blue);
+  display:block;margin-bottom:.8rem;
+}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.5rem,4vw,3rem);}
+@media(max-width:860px){.svc{grid-template-columns:1fr;}}
+.svc > div{border-top:2.5px solid var(--ink);padding-top:1.3rem;}
+.svc h3{font-size:1.3rem;margin-bottom:.7rem;letter-spacing:-0.025em;min-height:2.6em;}
+.svc p{font-size:1rem;color:var(--muted);margin-bottom:1rem;}
+.svc ul{margin:0;padding-left:1.1rem;font-family:var(--sans);font-size:.875rem;color:var(--ink);line-height:1.8;}
+.svc li::marker{color:var(--blue);}
+
+/* projects */
+.proj{border-top:1px solid var(--rule);}
+.proj-item{
+  display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(1.25rem,4vw,3.5rem);
+  padding-block:clamp(2rem,4vw,2.9rem);border-bottom:1px solid var(--rule);
+}
+@media(max-width:860px){.proj-item{grid-template-columns:1fr;gap:1rem;}}
+.proj-item h3{font-size:clamp(1.3rem,2.4vw,1.75rem);letter-spacing:-0.03em;margin-bottom:.7rem;}
+.proj-tags{display:flex;flex-wrap:wrap;gap:.4rem;}
+.proj-tags span{
+  font-family:var(--sans);font-size:.75rem;font-weight:600;color:var(--blue);
+  border:1px solid rgba(46,90,134,.3);background:rgba(46,90,134,.07);
+  padding:.22rem .55rem;border-radius:2px;
+}
+.par{display:grid;grid-template-columns:7.5rem 1fr;gap:.6rem 1.1rem;align-items:baseline;}
+@media(max-width:560px){.par{grid-template-columns:1fr;gap:.2rem 0;}}
+.par dt{font-family:var(--sans);font-size:.78rem;font-weight:700;color:var(--muted);padding-top:.15rem;}
+.par dd{margin:0 0 .85rem;font-size:1rem;line-height:1.6;}
+.par dd:last-of-type{margin-bottom:0;}
+.par .out{font-weight:600;color:var(--ink);}
+.repo{
+  background:none;border:0;padding:0;text-align:left;cursor:pointer;font:inherit;
+  font-family:var(--sans);font-size:.85rem;font-weight:700;color:var(--blue);
+  text-decoration:none;border-bottom:1.5px solid rgba(46,90,134,.35);
+  display:block;width:fit-content;margin-top:.9rem;
+}
+.repo:hover{border-bottom-color:var(--blue);}
+.repo-note{
+  font-family:var(--sans);font-size:.78rem;line-height:1.5;
+  color:var(--muted);margin:.8rem 0 0;max-width:36ch;
+}
+
+/* about */
+.about{background:var(--paper-pure);border-block:1px solid var(--rule);}
+.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(2rem,5vw,4rem);align-items:start;}
+@media(max-width:860px){.about-grid{grid-template-columns:1fr;}}
+.portrait{
+  aspect-ratio:1/1;width:100%;background:var(--ink);border-radius:4px;overflow:hidden;
+  box-shadow:0 1px 2px rgba(21,40,61,.1),0 12px 32px -12px rgba(21,40,61,.3);
+}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block;}
+.about-grid p{font-size:1.1rem;}
+.about-grid p:first-of-type{font-size:1.3rem;line-height:1.55;color:var(--ink);}
+
+/* timeline */
+.tl{border-left:2px solid var(--rule);margin-left:.5rem;padding-left:clamp(1.3rem,3vw,2.2rem);}
+.tl-item{position:relative;padding-bottom:2.3rem;}
+.tl-item:last-child{padding-bottom:0;}
+.tl-item::before{
+  content:"";position:absolute;left:calc(-1*clamp(1.3rem,3vw,2.2rem) - 7px);top:.45rem;
+  width:12px;height:12px;border-radius:50%;background:var(--paper);border:2.5px solid var(--blue);
+}
+.tl-item.now::before{background:var(--blue);}
+.tl-when{font-family:var(--sans);font-size:.8rem;font-weight:700;color:var(--blue);margin-bottom:.3rem;}
+.tl-item h3{font-size:1.2rem;margin-bottom:.15rem;letter-spacing:-0.025em;}
+.tl-where{font-family:var(--sans);font-size:.92rem;font-weight:600;color:var(--muted);margin-bottom:.6rem;}
+.tl-item p{font-size:1rem;color:var(--muted);margin:0;}
+.cv-side{align-self:start;}
+.cv-box{border:1.5px solid var(--ink);padding:1.6rem;border-radius:4px;background:var(--paper-pure);}
+.cv-box h3{font-size:1.15rem;margin-bottom:.6rem;}
+.cv-box p{font-size:.95rem;color:var(--muted);margin-bottom:1.2rem;}
+.edu{margin-top:2rem;padding-top:1.4rem;border-top:1px solid var(--rule);}
+.edu h4{font-family:var(--sans);font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:.9rem;}
+.edu .e{margin-bottom:1rem;}
+.edu .e:last-child{margin-bottom:0;}
+.edu-more{font-family:var(--sans);font-size:.82rem;color:var(--muted);line-height:1.5;margin:1.1rem 0 0;padding-top:.9rem;border-top:1px solid var(--rule);}
+.edu strong{font-family:var(--sans);font-size:.98rem;font-weight:700;display:block;letter-spacing:-0.01em;}
+.edu span{font-family:var(--sans);font-size:.85rem;color:var(--muted);}
+.cv-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(2rem,5vw,4rem);align-items:start;}
+@media(max-width:860px){.cv-grid{grid-template-columns:1fr;}}
+
+/* contact */
+.contact{background:var(--ink);color:var(--paper-pure);}
+.contact .sec-head h2{color:#fff;}
+.contact .sec-head p{color:#C3D2D2;}
+.contact .sec-num{color:var(--blue-light);}
+.ct-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,5vw,4rem);align-items:start;}
+@media(max-width:860px){.ct-grid{grid-template-columns:1fr;}}
+
+form label{display:block;margin-bottom:1.1rem;}
+form .lab{font-family:var(--sans);font-size:.85rem;font-weight:700;color:#C3D2D2;display:block;margin-bottom:.4rem;}
+form input,form textarea{
+  width:100%;font-family:var(--serif);font-size:1rem;color:#fff;
+  background:rgba(255,255,255,.05);border:1px solid var(--rule-dark);
+  border-radius:3px;padding:.75rem .9rem;
+}
+form input:focus,form textarea:focus{border-color:var(--blue-light);background:rgba(255,255,255,.08);}
+form textarea{resize:vertical;min-height:120px;}
+form button{
+  font-family:var(--sans);font-weight:700;font-size:.95rem;cursor:pointer;
+  background:var(--accent);color:#1A1008;border:0;border-radius:3px;
+  padding:.9rem 1.8rem;transition:background .18s ease;
+}
+form button:hover{background:var(--accent-bright);}
+.hp{position:absolute;left:-9999px;}
+
+.direct{border:1px solid var(--rule-dark);border-radius:4px;overflow:hidden;}
+.direct a{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:1.05rem 1.3rem;text-decoration:none;color:var(--paper-pure);
+  border-bottom:1px solid var(--rule-dark);transition:background .18s ease;
+}
+.direct a:last-child{border-bottom:0;}
+.direct a:hover{background:rgba(143,179,212,.1);}
+.direct .k{font-family:var(--sans);font-weight:700;font-size:.97rem;}
+.direct .v{font-family:var(--sans);font-size:.85rem;color:var(--muted-dark);word-break:break-all;text-align:right;}
+.direct a:hover .v{color:var(--blue-light);}
+.wa{background:rgba(217,119,87,.1);box-shadow:inset 3px 0 0 var(--accent);}
+
+footer{background:var(--ink-deep);color:var(--muted-dark);padding-block:2.2rem;font-family:var(--sans);font-size:.85rem;}
+footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;justify-content:space-between;align-items:center;}
+footer a{color:var(--muted-dark);text-decoration:none;}
+footer a:hover{color:var(--blue-light);}
+
+/* ---------- galeria em pop-up ---------- */
+.lb{position:fixed;inset:0;z-index:100;opacity:0;visibility:hidden;transition:opacity .22s ease,visibility .22s ease;}
+.lb.is-open{opacity:1;visibility:visible;}
+.lb-bg{position:absolute;inset:0;background:rgba(9,17,28,.94);backdrop-filter:blur(6px);}
+.lb-wrap{position:relative;height:100%;display:flex;flex-direction:column;gap:.85rem;padding:clamp(.8rem,2vw,1.6rem);}
+.lb-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1.2rem;}
+.lb-title{font-family:var(--sans);font-weight:700;font-size:1rem;color:#fff;letter-spacing:-0.01em;margin:0;}
+.lb-note{font-family:var(--sans);font-size:.78rem;color:var(--muted-dark);margin:.25rem 0 0;}
+.lb-close{flex:none;font-family:var(--sans);font-weight:700;font-size:.85rem;color:#DCE5EE;cursor:pointer;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:3px;padding:.45rem .85rem;}
+.lb-close:hover{background:var(--accent);color:#1A1008;border-color:var(--accent);}
+.lb-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:auto;
+  -webkit-overflow-scrolling:touch;}
+.lb-img{max-width:100%;max-height:100%;object-fit:contain;border-radius:4px;background:#fff;
+  cursor:zoom-in;box-shadow:0 24px 64px rgba(0,0,0,.55);}
+.lb-stage.is-zoom{align-items:flex-start;justify-content:flex-start;}
+.lb-stage.is-zoom .lb-img{max-width:none;max-height:none;width:auto;height:auto;cursor:zoom-out;}
+.lb-hint{font-family:var(--sans);font-size:.74rem;color:var(--muted-dark);margin:0;}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;
+  width:42px;height:42px;border-radius:50%;cursor:pointer;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;
+  font-size:1.2rem;line-height:1;display:flex;align-items:center;justify-content:center;}
+.lb-nav:hover{background:var(--accent);color:#1A1008;border-color:var(--accent);}
+.lb-nav[disabled]{opacity:.25;cursor:default;}
+.lb-nav[disabled]:hover{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.18);}
+#lbPrev{left:clamp(2px,1vw,14px);}
+#lbNext{right:clamp(2px,1vw,14px);}
+.lb-foot{display:flex;flex-direction:column;align-items:center;gap:.7rem;}
+.lb-cap{font-family:var(--serif);font-size:.95rem;line-height:1.5;color:#C9D6E3;text-align:center;max-width:72ch;margin:0;}
+.lb-pills{display:flex;flex-wrap:wrap;gap:.35rem;justify-content:center;}
+.lb-pill{font-family:var(--sans);font-weight:700;font-size:.75rem;cursor:pointer;
+  width:30px;height:26px;border-radius:3px;color:var(--muted-dark);
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);}
+.lb-pill:hover{color:#fff;}
+.lb-pill.on{background:var(--accent);color:#1A1008;border-color:var(--accent);}
+body.lb-lock{overflow:hidden;}
+@media(max-width:700px){
+  .lb-nav{width:34px;height:34px;font-size:1rem;}
+  .lb-cap{font-size:.85rem;}
+  .lb-wrap{gap:.6rem;}
+  .lb-stage{padding-inline:38px;}
+}
+
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="mark" href="#top">Lucas Menezes<span>.</span></a>
+    <nav class="navlinks">
+      <a href="#atuacao">Atuação</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#curriculo">Currículo</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ====== HERO ====== -->
+<section class="hero">
+  <img class="hero-sigma" src="sigma-cromo.webp" alt="" aria-hidden="true" width="790" height="1105">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="role reveal d1">Cientista e engenheiro de dados · Estatístico</p>
+      <h1 class="reveal d2">Decisão de negócio<br>apoiada em evidência.</h1>
+      <p class="lede reveal d3">Sete anos traduzindo problemas ambíguos em solução analítica — de pipeline e engenharia de dados a modelo preditivo, governança de KPI e relatório executivo. Trabalho com consultoria, energia, governo, saúde, varejo e serviços financeiros.</p>
+      <div class="cta-row reveal d4">
+        <a class="btn btn-main" href="https://wa.me/5561999174911?text=Oi%20Lucas%2C%20vi%20seu%20portf%C3%B3lio%20e%20queria%20conversar." target="_blank" rel="noopener">Falar no WhatsApp</a>
+        <a class="btn btn-ghost" href="#projetos">Ver projetos</a>
+      </div>
+    </div>
+
+    <aside class="ficha reveal d4">
+      <div class="ficha-title">Resumo</div>
+      <dl>
+        <div class="row"><dt>Experiência em dados</dt><dd>7+<small>anos</small></dd></div>
+        <div class="row"><dt>Empresas ajudadas</dt><dd><span class="amb">25+</span><small>consultoria e projetos</small></dd></div>
+        <div class="row"><dt>Setores atendidos</dt><dd>7<small>energia a governo</small></dd></div>
+        <div class="row"><dt>Formação</dt><dd>UnB<small>bacharel em estatística</small></dd></div>
+        <div class="row"><dt>MBA</dt><dd>TripleTen<small>machine learning e data science</small></dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <b>Power BI</b><span class="dot"></span><b>Python</b><span class="dot"></span><b>SQL</b><span class="dot"></span><b>R</b>
+    <span class="dot"></span><i>Streamlit</i><span class="dot"></span><i>Apache Airflow</i><span class="dot"></span><i>Git</i><span class="dot"></span><i>Docker</i><span class="dot"></span><i>Machine Learning</i>
+    <span class="dot"></span><i>Séries temporais</i><span class="dot"></span><i>Estatística bayesiana</i>
+    <span class="dot"></span><i>NLP</i><span class="dot"></span><i>IA generativa</i>
+  </div>
+</div>
+
+<!-- ====== SERVIÇOS ====== -->
+<section id="atuacao">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">Atuação</span>
+      <h2>Três frentes, um objetivo:<br>que a decisão fique melhor.</h2>
+      <p>O entregável muda conforme o contexto — às vezes é um painel, às vezes um modelo, às vezes é arrumar a base que ninguém confiava. O critério é sempre o mesmo: alguém precisa decidir melhor depois.</p>
+    </div>
+
+    <div class="svc">
+      <div>
+        <h3>Painéis que a diretoria usa de verdade</h3>
+        <p>Dashboards executivos e frameworks de KPI construídos para sustentar decisão, não para enfeitar reunião.</p>
+        <ul>
+          <li>Monitoramento de EBITDA e margem</li>
+          <li>Avaliação de ROI e capital de giro</li>
+          <li>Governança de indicadores e resultados-chave</li>
+          <li>Gestão de alocação de pessoas e custo</li>
+          <li>Modelagem dimensional, DAX e Power Query</li>
+          <li>Relatórios para C-level</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Modelagem estatística e machine learning</h3>
+        <p>Classificar, agrupar e prever — e, junto, a validação que diz o quanto dá para confiar no resultado antes de alguém decidir com ele.</p>
+        <ul>
+          <li>Classificação, agrupamento e previsão</li>
+          <li>Previsão de demanda e séries temporais</li>
+          <li>Teste de hipótese e inferência causal</li>
+          <li>Validação cruzada e escolha de limiar</li>
+          <li>Interpretabilidade com SHAP e análise de viés</li>
+          <li>Teste A/B e estatística bayesiana</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Engenharia de dados e automação</h3>
+        <p>A parte que ninguém vê e que decide se o resto funciona: dado extraído, tratado e confiável, chegando sozinho todo dia.</p>
+        <ul>
+          <li>Pipelines ETL/ELT orquestrados em Apache Airflow</li>
+          <li>Integração de bases, sistemas e APIs REST</li>
+          <li>Modelagem dimensional e data warehouse</li>
+          <li>Qualidade de dado e governança</li>
+          <li>Git, CI/CD e deploy em produção</li>
+          <li>Acesso a dados por linguagem natural</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== PROJETOS ====== -->
+<section id="projetos" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">Projetos</span>
+      <h2>O que eu resolvi,<br>e o que mudou depois.</h2>
+      <p>Uma seleção entre academia, consultoria e produto. Em cada um, o problema que chegou, o caminho escolhido e o resultado.</p>
+    </div>
+
+    <div class="proj">
+
+      <article class="proj-item">
+        <div>
+          <h3>Previsão de reinternação hospitalar em 30 dias</h3>
+          <div class="proj-tags"><span>Python</span><span>LightGBM</span><span>API em produção</span><span>MBA — TripleTen</span></div>
+          <a class="repo" href="https://github.com/lucasmnzs/Projeto-final-MBA" target="_blank" rel="noopener">Ver código no GitHub</a>
+          <a class="repo" href="https://reinternacao-diabetes-api.onrender.com/docs" target="_blank" rel="noopener">Testar a API no ar</a>
+          <p class="repo-note">A API roda em servidor gratuito e hiberna: a primeira chamada leva cerca de um minuto para acordar.</p>
+        </div>
+        <dl class="par">
+          <dt>Problema</dt>
+          <dd>Reinternação em até 30 dias custa caro ao hospital e sinaliza falha na transição de cuidado. A pergunta é quem vai voltar — e ela só é útil se for respondida no momento da alta, enquanto ainda dá para agir.</dd>
+          <dt>Abordagem</dt>
+          <dd>LightGBM sobre 99 mil internações da base Diabetes 130-US Hospitals, com validação cruzada agrupada por paciente para não vazar histórico entre treino e teste, otimização por Optuna e leitura de viés com SHAP. A variável raça saiu do modelo final: atributo sensível que não melhorava o desempenho. Empacotado em Docker e publicado como API.</dd>
+          <dt>Resultado</dt>
+          <dd class="out">Acompanhando 15,4% das altas, o modelo alcança 30,9% de quem reinternaria, com precisão de 22,9% — o dobro da taxa base. Resultado líquido de US$ 27 mil por mil altas, ROI de 39%, positivo em 25 dos 27 cenários de sensibilidade.</dd>
+        </dl>
+      </article>
+
+      <article class="proj-item">
+        <div>
+          <h3>Detecção de câncer de mama com SVM</h3>
+          <div class="proj-tags"><span>R</span><span>Machine Learning</span><span>TCC — UnB</span></div>
+          <a class="repo" href="https://github.com/lucasmnzs/tcc-R-code" target="_blank" rel="noopener">Ver código no GitHub</a>
+        </div>
+        <dl class="par">
+          <dt>Problema</dt>
+          <dd>Falso positivo em triagem diagnóstica custa caro: gera procedimento desnecessário, ansiedade no paciente e desperdício de recurso clínico.</dd>
+          <dt>Abordagem</dt>
+          <dd>Máquinas de Vetores de Suporte aplicadas a dados diagnósticos, com validação e comparação sistemática de kernels e hiperparâmetros em R Markdown.</dd>
+          <dt>Resultado</dt>
+          <dd class="out">Redução de falsos positivos com ganho de acurácia diagnóstica — trabalho de conclusão do bacharelado em Estatística na UnB.</dd>
+        </dl>
+      </article>
+
+      <article class="proj-item">
+        <div>
+          <h3>Análise financeira de projeto de investimento em saúde</h3>
+          <div class="proj-tags"><span>Valuation</span><span>Viabilidade</span><span>C-level</span></div>
+        </div>
+        <dl class="par">
+          <dt>Problema</dt>
+          <dd>Stakeholders internacionais precisavam de base financeira sólida para avaliar um ativo de saúde — sem margem para estimativa frouxa.</dd>
+          <dt>Abordagem</dt>
+          <dd>Análise financeira e estratégica do projeto: estudo de valuation, viabilidade e construção do reporte executivo em inglês para decisão do board.</dd>
+          <dt>Resultado</dt>
+          <dd class="out">O projeto foi adquirido em uma transação de US$ 54 milhões.</dd>
+        </dl>
+      </article>
+
+      <article class="proj-item">
+        <div>
+          <h3>Pipeline financeiro e gestão de contratos em Streamlit</h3>
+          <div class="proj-tags"><span>Python</span><span>Streamlit</span><span>Funil comercial</span><span>Rateio de custo</span></div>
+        </div>
+        <dl class="par">
+          <dt>Problema</dt>
+          <dd>O funil comercial e a saúde financeira dos contratos viviam em planilhas espalhadas. Ninguém enxergava o caminho inteiro: da oportunidade que ainda nem virou demanda até quanto custa cada pessoa alocada no projeto já em entrega.</dd>
+          <dt>Abordagem</dt>
+          <dd>Troquei as planilhas por um conjunto de painéis em Python e Streamlit cobrindo o ciclo completo — backlog de oportunidades, trabalho do comercial para converter em contrato, acompanhamento da entrega em produção e a camada financeira por cima: faturamento previsto por contrato, meta, distância da meta, prazo e custo de cada pessoa rateado por projeto.</dd>
+          <dt>Resultado</dt>
+          <dd class="out">A diretoria passou a ver funil, prazo e margem no mesmo lugar, com o custo por pessoa cruzado com a receita de cada contrato — e a rotina de consolidação manual saiu do caminho.</dd>
+        </dl>
+      </article>
+
+      <article class="proj-item">
+        <div>
+          <h3>Gestão de projetos em empresas de energia</h3>
+          <div class="proj-tags"><span>Power BI</span><span>Python</span><span>SQL</span><span>Gestão de portfólio</span><span>Governança de KPI</span></div>
+          <button class="repo lb-open" type="button" data-galeria="energia">Ver painéis</button>
+        </div>
+        <dl class="par">
+          <dt>Problema</dt>
+          <dd>Operações bilionárias tomando decisão com número espalhado em planilha, sem indicador único em que todo mundo confiasse.</dd>
+          <dt>Abordagem</dt>
+          <dd>Desenho de frameworks de KPI e painéis executivos cobrindo EBITDA, margem, ROI, capital de giro e previsão de demanda, somados ao acompanhamento de portfólio e de projetos — prazo, pendências e alocação de pessoas. Por trás, o tratamento e a padronização dos dados em Python e SQL.</dd>
+          <dt>Resultado</dt>
+          <dd class="out">Monitoramento operacional e financeiro em uso contínuo por companhias de energia de grande porte, com o portfólio de contratos e os indicadores financeiros na mesma tela.</dd>
+        </dl>
+      </article>
+
+      <article class="proj-item">
+        <div>
+          <h3>Painel de desenvolvimento dos municípios do Ceará</h3>
+          <div class="proj-tags"><span>Setor público</span><span>Power BI</span><span>Índice composto</span><span>Plano de ação</span></div>
+          <button class="repo lb-open" type="button" data-galeria="ceara">Ver painéis</button>
+        </div>
+        <dl class="par">
+          <dt>Problema</dt>
+          <dd>O estado acompanhava o desenvolvimento dos seus municípios sem leitura comparável entre eles. Faltava ver onde cada um estava, em que dimensão estava atrasado e qual era o próximo passo — e nota solta, sem caminho, vira cobrança em vez de direção.</dd>
+          <dt>Abordagem</dt>
+          <dd>Desenvolvi os painéis de ponta a ponta. Cada município recebe um score construído a partir de diversos protocolos de avaliação, aberto por dimensão, de modo que se enxerga não só a nota, mas de onde ela vem. Sobre essa base, o painel monta o cenário de desenvolvimento e o plano de ação de cada município, partindo do ponto em que ele está.</dd>
+          <dt>Resultado</dt>
+          <dd class="out">Gestores passaram a comparar municípios em bases iguais e a sair do diagnóstico para a rota: cada município com seu próprio caminho de melhoria, em vez de um ranking sem desdobramento.</dd>
+        </dl>
+      </article>
+
+      <article class="proj-item">
+        <div>
+          <h3>Acesso a dados analíticos por linguagem natural</h3>
+          <div class="proj-tags"><span>IA generativa</span><span>LLM / MCP</span><span>Python</span></div>
+        </div>
+        <dl class="par">
+          <dt>Problema</dt>
+          <dd>Toda pergunta de negócio virava chamado para o time de dados. O gargalo não era o dado — era o caminho até ele.</dd>
+          <dt>Abordagem</dt>
+          <dd>Camada de IA generativa com abordagem MCP sobre a base analítica, permitindo que a área de negócio consulte em linguagem natural.</dd>
+          <dt>Resultado</dt>
+          <dd class="out">Acesso à informação analítica automatizado, liberando o time técnico para trabalho de modelagem.</dd>
+        </dl>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ====== SOBRE ====== -->
+<section id="sobre" class="about">
+  <div class="wrap about-grid">
+    <div class="portrait">
+      <img src="lucas-menezes.jpg" alt="Retrato de Lucas Menezes" width="640" height="641">
+    </div>
+    <div>
+      <span class="sec-num">Sobre</span>
+      <h2 style="font-size:clamp(1.9rem,4vw,2.7rem);margin-bottom:1.4rem">Comecei pela estatística<br>e fui parar na sala de decisão.</h2>
+      <p>Entrei como estagiário no PMO de uma consultoria em Brasília enquanto cursava Estatística na UnB, trinta horas por semana. Em sete anos, o caminho passou por análise de processos, virou análise de dados e chegou em ciência de dados — sempre perto de quem precisa decidir.</p>
+      <p>O que me diverte é ambiente de alta complexidade e baixa estrutura: aquele problema que chega mal formulado, com dado espalhado e prazo curto. É onde a formação em estatística ajuda mais do que parece, porque antes de modelar é preciso saber qual é mesmo a pergunta.</p>
+      <p>Hoje atuo em projetos de dados e IA de forma remota, com MBA em Machine Learning e Data Science concluído na TripleTen, e falo português e inglês fluentemente. Estou aberto a posições remotas e híbridas, e a projetos de consultoria.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ====== CURRÍCULO ====== -->
+<section id="curriculo">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">Trajetória</span>
+      <h2>Sete anos, uma direção.</h2>
+    </div>
+
+    <div class="cv-grid">
+      <div class="tl">
+        <div class="tl-item now">
+          <div class="tl-when">fev 2025 — atual</div>
+          <h3>Cientista e engenheiro de dados</h3>
+          <div class="tl-where">MetaLink Digital</div>
+          <p>Ciclo de dados de ponta a ponta, em ambiente remoto. Na engenharia: pipelines de ETL em Apache Airflow, gestão das bases e o ciclo de homologação até produção. Na análise: painéis críticos para energia, óleo, infraestrutura, governo federal e hotelaria, frameworks de KPI e IA generativa para acesso a dados.</p>
+        </div>
+        <div class="tl-item now">
+          <div class="tl-when">2020 — atual</div>
+          <h3>Consultor de dados e estatística</h3>
+          <div class="tl-where">Freelancer, remoto</div>
+          <p>Análise estatística para pesquisas de mestrado e doutorado em ciência política, administração e políticas públicas. Auditoria de bases financeiras, modelos de machine learning para avaliar viabilidade de projetos e painéis de monitoramento comercial e financeiro.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-when">nov 2022 — dez 2026</div>
+          <h3>Analista de dados</h3>
+          <div class="tl-where">Plano Consultoria Empresarial</div>
+          <p>Promovido após entrega consistente como analista de processos. Soluções analíticas para clientes de energia, governo, saúde, varejo e setor financeiro, incluindo a construção de um ecossistema de inteligência comercial de apoio à aquisição de contratos.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-when">nov 2021 — nov 2022</div>
+          <h3>Analista de processos</h3>
+          <div class="tl-where">Plano Consultoria Empresarial</div>
+          <p>Mapeamento e otimização de processos, governança de projetos e PMO, Scrum, auditoria e conformidade — e as primeiras soluções de BI, ligando conhecimento de processo a decisão orientada por dado.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-when">nov 2019 — nov 2021</div>
+          <h3>Estagiário de TI</h3>
+          <div class="tl-where">Plano Consultoria Empresarial</div>
+          <p>Início da carreira no PMO, com métodos estatísticos aplicados a monitoramento de projeto, limpeza e tratamento de dados, e técnicas de classificação e clusterização.</p>
+        </div>
+      </div>
+
+      <div class="cv-side">
+        <div class="cv-box">
+          <h3>Currículo completo</h3>
+          <p>Trajetória, certificações e competências em PDF, pronto para encaminhar.</p>
+          <a class="btn btn-solid" href="curriculo-lucas-menezes.pdf" download>Baixar currículo</a>
+        </div>
+
+        <div class="edu">
+          <h4>Formação</h4>
+          <div class="e">
+            <strong>MBA em Machine Learning e Data Science</strong>
+            <span>TripleTen — concluído</span>
+          </div>
+          <div class="e">
+            <strong>Bacharelado em Estatística</strong>
+            <span>Universidade de Brasília — 2018 a 2025</span>
+          </div>
+          <div class="e">
+            <strong>Inglês — nível C1</strong>
+            <span>Cooplem Idiomas</span>
+          </div>
+        </div>
+
+        <div class="edu">
+          <h4>Certificações</h4>
+          <div class="e">
+            <strong>Gerenciamento de Serviços de TI</strong>
+            <span>Plano Academy — 2026</span>
+          </div>
+          <div class="e">
+            <strong>Introdução ao Orçamento Público</strong>
+            <span>ENAP — 2024</span>
+          </div>
+          <div class="e">
+            <strong>Power BI Desktop: primeiro dashboard</strong>
+            <span>Alura — 2021</span>
+          </div>
+          <div class="e">
+            <strong>Web apps em R com Shiny</strong>
+            <span>DataCamp — 2020, três cursos</span>
+          </div>
+          <div class="e">
+            <strong>Management 3.0 Foundation</strong>
+            <span>2020</span>
+          </div>
+          <p class="edu-more">Mais sete certificações em R, Tidyverse, estatística e mapeamento de processos.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== CONTATO ====== -->
+<section id="contato" class="contact">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">Contato</span>
+      <h2>Me conta o problema.</h2>
+      <p>Se você tem uma vaga, um projeto ou só uma dúvida sobre o que dá para fazer com os seus dados, escreve aqui. Respondo em até um dia útil.</p>
+    </div>
+
+    <div class="ct-grid">
+      <form name="contato" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="contato">
+        <p class="hp"><label>Não preencha este campo: <input name="bot-field"></label></p>
+
+        <label>
+          <span class="lab">Seu nome</span>
+          <input type="text" name="nome" required autocomplete="name">
+        </label>
+        <label>
+          <span class="lab">Seu e-mail</span>
+          <input type="email" name="email" required autocomplete="email">
+        </label>
+        <label>
+          <span class="lab">Empresa</span>
+          <input type="text" name="empresa" autocomplete="organization">
+        </label>
+        <label>
+          <span class="lab">O que você precisa</span>
+          <textarea name="mensagem" required placeholder="Um painel, um modelo, uma vaga, uma conversa exploratória…"></textarea>
+        </label>
+        <button type="submit">Enviar mensagem</button>
+      </form>
+
+      <div>
+        <div class="direct">
+          <a class="wa" href="https://wa.me/5561999174911?text=Oi%20Lucas%2C%20vi%20seu%20portf%C3%B3lio%20e%20queria%20conversar." target="_blank" rel="noopener">
+            <span class="k">WhatsApp</span><span class="v">conversa direta</span>
+          </a>
+          <a href="mailto:lucca-menezes@hotmail.com">
+            <span class="k">E-mail</span><span class="v">lucca-menezes@hotmail.com</span>
+          </a>
+          <a href="https://www.linkedin.com/in/olucasmnzs/" target="_blank" rel="noopener">
+            <span class="k">LinkedIn</span><span class="v">/in/olucasmnzs</span>
+          </a>
+          <a href="https://github.com/lucasmnzs" target="_blank" rel="noopener">
+            <span class="k">GitHub</span><span class="v">/lucasmnzs</span>
+          </a>
+          <a href="curriculo-lucas-menezes.pdf" download>
+            <span class="k">Currículo</span><span class="v">baixar em PDF</span>
+          </a>
+        </div>
+        <p style="font-family:var(--sans);font-size:.88rem;color:#9FB3B6;margin-top:1.3rem;max-width:34ch">
+          Brasília, Distrito Federal. Disponível para trabalho remoto e híbrido, no Brasil e no exterior.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Lucas Menezes — Cientista e engenheiro de dados</span>
+    <span><a href="#top">Voltar ao topo</a></span>
+  </div>
+</footer>
+
+
+<!-- ====== GALERIA EM POP-UP ====== -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
+  <div class="lb-bg" data-fechar></div>
+  <div class="lb-wrap">
+    <div class="lb-top">
+      <div>
+        <p class="lb-title" id="lbTitle"></p>
+        <p class="lb-note" id="lbNote"></p>
+      </div>
+      <button class="lb-close" type="button" data-fechar>Fechar</button>
+    </div>
+    <div class="lb-stage" id="lbStage">
+      <img class="lb-img" id="lbImg" alt="">
+    </div>
+    <button class="lb-nav" type="button" id="lbPrev" aria-label="Imagem anterior">&#8249;</button>
+    <button class="lb-nav" type="button" id="lbNext" aria-label="Próxima imagem">&#8250;</button>
+    <div class="lb-foot">
+      <p class="lb-cap" id="lbCap"></p>
+      <p class="lb-hint" id="lbHint">Clique na imagem para ver em tamanho real</p>
+      <div class="lb-pills" id="lbPills"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var GALERIAS = {
+    energia: {
+      titulo: "Gestão de projetos em empresas de energia",
+      nota: "Capturas reais do painel. Nome do cliente, pessoas e valores cobertos.",
+      itens: [
+        {src:"painel-01-visao-geral.png", cap:"Visão geral da carteira: projetos por estágio, avanço físico e financeiro, status de cronograma e de orçamento, e um painel de insights com prazo médio de partida e média de rebaselines."},
+        {src:"painel-02-obrigacao-regulatoria.png", cap:"Obrigação regulatória: saldos das contas contábeis ao longo do tempo, investimentos contratados e em prospecção, e simulações de cenário sobre a receita operacional líquida."},
+        {src:"painel-03-status-report-lista.png", cap:"Carteira completa com SPI, CPI e variação contra a linha de base, para achar em segundos o projeto que saiu da rota."},
+        {src:"painel-04-status-report-detalhe.png", cap:"Drill-down de um projeto: riscos, plano de ação com prazo, nove indicadores comparados à baseline e a curva S de avanço físico."},
+        {src:"painel-05-operacional.png", cap:"Pendências administrativas, financeiras, regulatórias e de resultados-chave, cada uma com operação, responsável e prazo."},
+        {src:"painel-06-checklist.png", cap:"Matriz de conformidade: cada projeto cruzado com cada critério de atualização e cada resultado-chave."}
+      ]
+    },
+    ceara: {
+      titulo: "Painel de desenvolvimento dos municípios do Ceará",
+      nota: "Capturas reais do painel. Nomes de municípios e valores cobertos.",
+      itens: [
+        {src:"ceara-14-gap-dimensao.png", cap:"Distância até a referência nas seis dimensões: governança, competências, relação com o cidadão, privacidade, infraestrutura e soluções digitais."},
+        {src:"ceara-12-gap-tema.png", cap:"Distância até a referência agrupada por tema de protocolo: o que já avançou e o quanto ainda falta."},
+        {src:"ceara-13-ranking-municipios.png", cap:"Ranking por score global, salto de complexidade e quantidade de dimensões e protocolos com gap."},
+        {src:"ceara-11-matriz-maturidade.png", cap:"Matriz de maturidade: cada prefeitura posicionada entre maturidade inicial, intermediária e aprimorada."},
+        {src:"ceara-10-produtos-piloto.png", cap:"Evolução física e financeira do programa piloto, produto a produto, contra a linha de base."},
+        {src:"ceara-09-adesao-protocolos.png", cap:"Adesão dos municípios a cada protocolo, do piloto ao encerramento."},
+        {src:"ceara-07-detalhamento-projetos.png", cap:"Execução por município e protocolo, com status, avanço realizado, SPI e farol."},
+        {src:"ceara-08-gestao-riscos.png", cap:"Registro de riscos com probabilidade, impacto e score: 398 riscos registrados, 68 deles críticos."},
+        {src:"ceara-06-conformidade.png", cap:"Cumprimento de prazos, cumprimento de metas e não conformidades, lado a lado por protocolo."},
+        {src:"ceara-04-conformidade-popup.png", cap:"Conformidade por protocolo, com drill-down para a lista de municípios que estão abaixo da meta."},
+        {src:"ceara-05-gateway-evidencias.png", cap:"Gateway de evidências: cada entrega exigida com upload, status e homologação pelo comitê."},
+        {src:"ceara-01-sumario-resultados.png", cap:"Sumário de resultados: evolução do ICP agregado contra a meta, desempenho por protocolo de ação e os indicadores de farol."},
+        {src:"ceara-03-indicadores-colapsado.png", cap:"Árvore metrológica do ICP: doze protocolos com tipo de composição, número de prefeituras aderentes e progresso de cada um."}
+      ]
+    }
+  };
+
+  var lb = document.getElementById("lb");
+  if(!lb) return;
+  var img = document.getElementById("lbImg"),
+      cap = document.getElementById("lbCap"),
+      pills = document.getElementById("lbPills"),
+      prev = document.getElementById("lbPrev"),
+      next = document.getElementById("lbNext"),
+      tit = document.getElementById("lbTitle"),
+      nota = document.getElementById("lbNote");
+  var stage = document.getElementById("lbStage"),
+      hint = document.getElementById("lbHint");
+  var atual = null, i = 0, voltarPara = null;
+
+  function semZoom(){
+    stage.classList.remove("is-zoom");
+    stage.scrollTop = 0; stage.scrollLeft = 0;
+    hint.textContent = "Clique na imagem para ver em tamanho real";
+  }
+  img.addEventListener("click", function(){
+    var z = stage.classList.toggle("is-zoom");
+    hint.textContent = z ? "Arraste para percorrer. Clique de novo para encaixar na tela"
+                         : "Clique na imagem para ver em tamanho real";
+    if(!z){ stage.scrollTop = 0; stage.scrollLeft = 0; }
+  });
+
+  function pintar(){
+    var it = atual.itens[i];
+    img.src = it.src;
+    img.alt = it.cap;
+    cap.textContent = it.cap;
+    semZoom();
+    prev.disabled = (i === 0);
+    next.disabled = (i === atual.itens.length - 1);
+    Array.prototype.forEach.call(pills.children, function(b, n){
+      b.classList.toggle("on", n === i);
+      b.setAttribute("aria-current", n === i ? "true" : "false");
+    });
+  }
+  function ir(n){
+    if(n < 0 || n >= atual.itens.length) return;
+    i = n; pintar();
+  }
+  function abrir(chave, origem){
+    atual = GALERIAS[chave];
+    if(!atual) return;
+    voltarPara = origem || null;
+    tit.textContent = atual.titulo;
+    nota.textContent = atual.nota;
+    pills.innerHTML = "";
+    atual.itens.forEach(function(_, n){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "lb-pill"; b.textContent = String(n+1);
+      b.setAttribute("aria-label", "Ir para a imagem " + (n+1));
+      b.addEventListener("click", function(){ ir(n); });
+      pills.appendChild(b);
+    });
+    i = 0; pintar();
+    lb.hidden = false;
+    requestAnimationFrame(function(){ lb.classList.add("is-open"); });
+    document.body.classList.add("lb-lock");
+    setTimeout(function(){ next.focus(); }, 60);
+  }
+  function fechar(){
+    lb.classList.remove("is-open");
+    document.body.classList.remove("lb-lock");
+    setTimeout(function(){ lb.hidden = true; img.removeAttribute("src"); }, 220);
+    if(voltarPara) voltarPara.focus();
+  }
+
+  document.querySelectorAll(".lb-open").forEach(function(btn){
+    btn.addEventListener("click", function(){ abrir(btn.dataset.galeria, btn); });
+  });
+  lb.querySelectorAll("[data-fechar]").forEach(function(el){
+    el.addEventListener("click", fechar);
+  });
+  prev.addEventListener("click", function(){ ir(i-1); });
+  next.addEventListener("click", function(){ ir(i+1); });
+  document.addEventListener("keydown", function(e){
+    if(lb.hidden) return;
+    if(e.key === "Escape") fechar();
+    else if(e.key === "ArrowLeft") ir(i-1);
+    else if(e.key === "ArrowRight") ir(i+1);
+    else if(e.key === "Tab"){
+      var f = lb.querySelectorAll("button:not([disabled])");
+      if(!f.length) return;
+      var pri = f[0], ult = f[f.length-1];
+      if(e.shiftKey && document.activeElement === pri){ e.preventDefault(); ult.focus(); }
+      else if(!e.shiftKey && document.activeElement === ult){ e.preventDefault(); pri.focus(); }
+    }
+  });
+})();
+</script>
+</body>
+</html>

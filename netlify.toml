@@ -1,0 +1,28 @@
+# Site estático servido da raiz. Sem build.
+[build]
+  publish = "."
+
+# Fontes e o símbolo do herói nunca mudam de conteúdo: cache longo.
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/sigma-cromo.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Capturas dos painéis: cache de uma semana.
+[[headers]]
+  for = "/*.png"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+# O HTML precisa revalidar sempre, para a troca entrar no ar na hora.
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
