@@ -21,13 +21,18 @@
 <header class="topbar">
   <div class="wrap">
     <a class="marca" href="#top">Lucas Menezes</a>
-    <nav class="navlinks">
-      <a href="#atuacao">Atuação</a>
-      <a href="#projetos">Projetos</a>
-      <a href="#sobre">Sobre</a>
-      <a href="#curriculo">Currículo</a>
-      <a href="#contato">Contato</a>
+    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">
+      <span class="menu-icone" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="menu-rotulo">Menu</span>
+    </button>
+    <nav class="navlinks" id="menu-principal" aria-label="Seções da página">
+      <a href="#atuacao"><svg class="menu-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M7 16v-5"/><path d="M12 16V6"/><path d="M17 16v-8"/></svg>Atuação</a>
+      <a href="#projetos"><svg class="menu-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2.5h8.5A1.5 1.5 0 0 1 21 10v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18z"/></svg>Projetos</a>
+      <a href="#sobre"><svg class="menu-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg>Sobre</a>
+      <a href="#curriculo"><svg class="menu-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a1.5 1.5 0 0 0-1.5 1.5v15A1.5 1.5 0 0 0 7 21h10a1.5 1.5 0 0 0 1.5-1.5V7.5z"/><path d="M14 3v4.5h4.5"/><path d="M9 12.5h6"/><path d="M9 16h6"/></svg>Currículo</a>
+      <a href="#contato"><svg class="menu-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12.5c0 3.9-3.6 7-8 7-1.2 0-2.3-.2-3.3-.6L4 20l1.2-3.6C4.4 15.3 4 13.9 4 12.5c0-3.9 3.6-7 8-7s8 3.1 8 7z"/><path d="M8.5 12.5h.01"/><path d="M12 12.5h.01"/><path d="M15.5 12.5h.01"/></svg>Contato</a>
     </nav>
+    <div class="menu-fundo" aria-hidden="true"></div>
   </div>
 </header>
 
@@ -400,6 +405,10 @@
         <div class="edu">
           <h4>Certificações</h4>
           <div class="e">
+            <strong>AWS Academy Machine Learning Foundations</strong>
+            <span>AWS Academy, 2026</span>
+          </div>
+          <div class="e">
             <strong>Gerenciamento de Serviços de TI</strong>
             <span>Plano Academy, 2026</span>
           </div>
@@ -408,8 +417,8 @@
             <span>ENAP, 2024</span>
           </div>
           <div class="e">
-            <strong>Power BI Desktop: primeiro dashboard</strong>
-            <span>Alura, 2021</span>
+            <strong>Diagnóstico em gestão de processos: entendendo as necessidades</strong>
+            <span>Alura</span>
           </div>
           <div class="e">
             <strong>Web apps em R com Shiny</strong>
@@ -520,6 +529,7 @@
   </div>
 </div>
 
+<script src="assets/js/menu.js"></script>
 <script src="assets/js/projetos.js"></script>
 <script src="assets/js/galerias.js"></script>
 <script src="assets/js/galeria.js"></script>
