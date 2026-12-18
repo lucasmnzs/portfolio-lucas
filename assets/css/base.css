@@ -1,0 +1,89 @@
+/* =========================================================
+   Base: fontes, tokens, reset e tipografia.
+   Tudo o que vale para a página inteira mora aqui.
+   ========================================================= */
+
+/* Fontes hospedadas no próprio site: nenhuma dependência externa */
+@font-face{font-family:"Libre Franklin";font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/libre-franklin-latin-400-normal.woff2") format("woff2");}
+@font-face{font-family:"Libre Franklin";font-style:normal;font-weight:600;font-display:swap;src:url("../fonts/libre-franklin-latin-600-normal.woff2") format("woff2");}
+@font-face{font-family:"Libre Franklin";font-style:normal;font-weight:800;font-display:swap;src:url("../fonts/libre-franklin-latin-800-normal.woff2") format("woff2");}
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/source-serif-4-latin-400-normal.woff2") format("woff2");}
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:600;font-display:swap;src:url("../fonts/source-serif-4-latin-600-normal.woff2") format("woff2");}
+@font-face{font-family:"Source Serif 4";font-style:italic;font-weight:400;font-display:swap;src:url("../fonts/source-serif-4-latin-400-italic.woff2") format("woff2");}
+
+:root{
+  /* Tinta: o azul do fundo da foto. Marcador: a cor de quem grifa
+     o resultado num relatório. É a única cor de ação do site. */
+  --tinta:#14273C;
+  --tinta-funda:#0C1A29;
+  --papel:#EEF2F4;
+  --papel-claro:#F8FAFB;
+  --azul:#2E5A86;
+  --azul-claro:#8FB3D4;
+  --marcador:#E8A93A;
+  --marcador-claro:#F3C26A;
+  --marcador-fundo:rgba(232,169,58,.14);
+
+  --linha:#D3DAE2;
+  --linha-escura:#2A4259;
+  --apagado:#56677A;
+  --apagado-escuro:#9DB0C4;
+
+  --sans:"Libre Franklin","Helvetica Neue",Arial,sans-serif;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+
+  /* Escala tipográfica 1.25 a partir de 17px */
+  --t-0:.8rem;
+  --t-1:1.0625rem;
+  --t-2:1.33rem;
+  --t-3:clamp(1.6rem,3vw,2.07rem);
+  --t-4:clamp(2rem,4.4vw,2.9rem);
+  --t-5:clamp(2.6rem,6.4vw,4.5rem);
+
+  --measure:64ch;
+  --gut:clamp(1.25rem,4vw,2.5rem);
+  --bay:clamp(4rem,9vw,7.5rem);
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;}
+}
+
+body{
+  margin:0;
+  background:var(--papel);
+  color:var(--tinta);
+  font-family:var(--serif);
+  font-size:var(--t-1);
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  font-variant-numeric:oldstyle-nums proportional-nums;
+}
+
+.wrap{width:min(1180px,100% - 2*var(--gut));margin-inline:auto;}
+
+h1,h2,h3,h4{font-family:var(--sans);margin:0;line-height:1.1;letter-spacing:-0.02em;font-weight:800;font-variant-numeric:lining-nums;}
+p{margin:0 0 1.1em;max-width:var(--measure);}
+a{color:inherit;}
+
+:focus-visible{outline:2.5px solid var(--azul);outline-offset:3px;border-radius:2px;}
+.escuro :focus-visible{outline-color:var(--marcador);}
+
+/* Botões */
+.btn{
+  font-family:var(--sans);font-weight:700;font-size:.95rem;
+  text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;
+  padding:.85rem 1.5rem;border-radius:2px;border:1.5px solid transparent;cursor:pointer;
+  transition:background .18s ease,color .18s ease,border-color .18s ease;
+}
+.btn-principal{background:var(--marcador);color:var(--tinta-funda);}
+.btn-principal:hover{background:var(--marcador-claro);}
+.btn-contorno{border-color:#4A6680;color:var(--papel-claro);}
+.btn-contorno:hover{border-color:var(--azul-claro);color:var(--azul-claro);}
+.btn-tinta{background:var(--tinta);color:var(--papel-claro);}
+.btn-tinta:hover{background:var(--azul);}
+
+.oculto{position:absolute;left:-9999px;}

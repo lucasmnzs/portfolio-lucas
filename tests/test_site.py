@@ -1,0 +1,111 @@
+"""Verificações do site estático. Só biblioteca padrão.
+
+Rodar da raiz do projeto:
+    python -m unittest discover tests
+"""
+import re
+import unittest
+from html.parser import HTMLParser
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+INDEX = RAIZ / "index.html"
+
+
+class _Coletor(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.refs = []          # (tag, atributo, valor)
+        self.ids = []
+        self.aria_controls = []
+        self.galerias_usadas = []
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        for nome in ("src", "href"):
+            if a.get(nome):
+                self.refs.append((tag, nome, a[nome]))
+        if a.get("id"):
+            self.ids.append(a["id"])
+        if a.get("aria-controls"):
+            self.aria_controls.append(a["aria-controls"])
+        if a.get("data-galeria"):
+            self.galerias_usadas.append(a["data-galeria"])
+
+
+def _local(url):
+    return not re.match(r"^(https?:|mailto:|tel:|#|data:)", url)
+
+
+def _coletar():
+    c = _Coletor()
+    c.feed(INDEX.read_text(encoding="utf-8"))
+    return c
+
+
+class TestReferencias(unittest.TestCase):
+    def test_arquivos_referenciados_no_html_existem(self):
+        faltando = [v for _, _, v in _coletar().refs
+                    if _local(v) and not (RAIZ / v.split("#")[0]).is_file()]
+        self.assertEqual(faltando, [], "arquivos citados no index.html que não existem")
+
+    def test_ancoras_internas_apontam_para_ids_existentes(self):
+        c = _coletar()
+        ancoras = {v[1:] for _, _, v in c.refs if v.startswith("#") and len(v) > 1}
+        self.assertEqual(sorted(ancoras - set(c.ids)), [])
+
+    def test_ids_unicos(self):
+        ids = _coletar().ids
+        repetidos = sorted({i for i in ids if ids.count(i) > 1})
+        self.assertEqual(repetidos, [])
+
+    def test_aria_controls_apontam_para_ids(self):
+        c = _coletar()
+        self.assertEqual(sorted(set(c.aria_controls) - set(c.ids)), [])
+
+    def test_urls_do_css_existem(self):
+        faltando = []
+        for css in (RAIZ / "assets" / "css").glob("*.css"):
+            for url in re.findall(r'url\("?([^")]+)"?\)', css.read_text(encoding="utf-8")):
+                if _local(url) and not (css.parent / url).resolve().is_file():
+                    faltando.append(f"{css.name}: {url}")
+        self.assertEqual(faltando, [])
+
+
+class TestGalerias(unittest.TestCase):
+    def setUp(self):
+        self.js = (RAIZ / "assets" / "js" / "galerias.js").read_text(encoding="utf-8")
+
+    def test_imagens_das_galerias_existem(self):
+        faltando, conferidas = [], 0
+        # cada bloco de galeria: pasta: "..." seguido dos seus src
+        for bloco in re.split(r"\n  \w+: \{", self.js)[1:]:
+            pasta = re.search(r'pasta:\s*"([^"]*)"', bloco).group(1)
+            for src in re.findall(r'src:"([^"]+)"', bloco):
+                conferidas += 1
+                if not (RAIZ / pasta / src).is_file():
+                    faltando.append(pasta + src)
+        self.assertGreater(conferidas, 0, "nenhuma imagem encontrada em galerias.js")
+        self.assertEqual(faltando, [])
+
+    def test_botoes_usam_galerias_definidas(self):
+        definidas = set(re.findall(r"\n  (\w+): \{", self.js))
+        usadas = set(_coletar().galerias_usadas)
+        self.assertEqual(sorted(usadas - definidas), [])
+
+
+class TestHigiene(unittest.TestCase):
+    def test_nenhum_print_sem_tarja_no_projeto(self):
+        proibidos = [p for p in RAIZ.rglob("*")
+                     if ".venv" not in p.parts and ".git" not in p.parts
+                     and re.search(r"-(original|sem-tarja)\.", p.name)]
+        self.assertEqual(proibidos, [], "capturas sem tarja não podem ficar na pasta do site")
+
+    def test_html_sem_estilo_ou_script_embutido(self):
+        html = INDEX.read_text(encoding="utf-8")
+        self.assertNotIn("<style", html)
+        self.assertIsNone(re.search(r"<script>(?!\s*</script>)", html))
+
+
+if __name__ == "__main__":
+    unittest.main()
