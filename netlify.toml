@@ -32,17 +32,19 @@
   [headers.values]
     Cache-Control = "public, max-age=604800"
 
-# CSS e JS mudam a cada rodada de ajuste e não têm hash no nome:
-# cache curto, para a mudança chegar logo.
+# CSS e JS mudam a cada rodada de ajuste e não têm hash no nome. Precisam andar
+# junto com o HTML: se o navegador usasse uma cópia guardada, a página nova
+# apareceria com o estilo velho depois de um deploy. Por isso, como o HTML, são
+# revalidados a cada visita: sem mudança, o Netlify responde 304 e nada é baixado.
 [[headers]]
   for = "/assets/css/*"
   [headers.values]
-    Cache-Control = "public, max-age=3600, must-revalidate"
+    Cache-Control = "public, max-age=0, must-revalidate"
 
 [[headers]]
   for = "/assets/js/*"
   [headers.values]
-    Cache-Control = "public, max-age=3600, must-revalidate"
+    Cache-Control = "public, max-age=0, must-revalidate"
 
 # O HTML precisa revalidar sempre, para a troca entrar no ar na hora.
 # "/" é a página principal: quem visita abre "/", não "/index.html".

@@ -142,6 +142,19 @@ class TestPublicacao(unittest.TestCase):
                                         or any(parte.startswith(".") for parte in p.relative_to(SITE).parts))]
         self.assertEqual(intrusos, [], "arquivo que não é do site dentro de public/")
 
+    def test_html_css_e_js_sao_revalidados_a_cada_visita(self):
+        # Os três mudam juntos a cada deploy. Se CSS ou JS ficassem em cache, a página
+        # nova apareceria com o estilo velho (já aconteceu: botão do menu cru no computador).
+        import tomllib
+        with open(RAIZ / "netlify.toml", "rb") as f:
+            regras = {r["for"]: r.get("values", {}).get("Cache-Control", "")
+                      for r in tomllib.load(f).get("headers", [])}
+        for caminho in ("/", "/*.html", "/assets/css/*", "/assets/js/*"):
+            with self.subTest(caminho=caminho):
+                self.assertIn(caminho, regras)
+                self.assertIn("max-age=0", regras[caminho])
+                self.assertIn("must-revalidate", regras[caminho])
+
 
 class TestHigiene(unittest.TestCase):
     def test_nenhum_print_sem_tarja_no_projeto(self):
