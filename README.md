@@ -5,9 +5,10 @@ Site estático de uma página. Sem build, sem dependência externa: é só HTML,
 ## Estrutura
 
 ```
-index.html                         a página (só marcação)
-netlify.toml                       publicação, cache e redirecionamento do link antigo do currículo
-assets/
+netlify.toml                       publicação, cache, cabeçalhos de segurança e redirecionamento
+public/                            o site: só esta pasta vai para o ar
+ index.html                        a página (só marcação)
+ assets/
   css/
     base.css                       fontes, tokens de cor e tipografia, reset, botões
     secoes.css                     cada seção da página, na ordem em que aparece
@@ -24,8 +25,12 @@ assets/
     projetos/ceara/                capturas do painel do Ceará, com os dados cobertos
   docs/curriculo-lucas-menezes.pdf currículo para download
 tests/
-  test_site.py                     confere caminhos, âncoras, ids e galerias
+  test_site.py                     confere caminhos, âncoras, ids, galerias, segurança e publicação
+.claude/skills/                    skills do Claude usadas no projeto (fora do site publicado)
 ```
+
+README, testes, `.claude/`, `.git` e `.venv` ficam fora de `public/` de propósito: o que está
+fora dessa pasta nunca é publicado.
 
 ## Testes
 
@@ -36,16 +41,17 @@ python -m unittest discover tests
 ```
 
 Confere que todo arquivo citado no HTML, no CSS e nas galerias existe, que as âncoras e os
-`aria-controls` apontam para ids reais e que nenhuma captura sem tarja está na pasta.
+`aria-controls` apontam para ids reais, que nenhuma captura sem tarja está na pasta, que os
+cabeçalhos de segurança cobrem o site inteiro e que `public/` só tem arquivos do site.
 Rode antes de cada push: renomear ou mover uma imagem é o jeito mais fácil de quebrar o site.
 
 ## Ver localmente
 
 ```
-python -m http.server 8765 --bind 127.0.0.1
+python -m http.server 8765 --bind 127.0.0.1 --directory public
 ```
 
-e abra http://127.0.0.1:8765. Abrir o `index.html` direto do disco também funciona, mas o
+e abra http://127.0.0.1:8765. Abrir o `public/index.html` direto do disco também funciona, mas o
 formulário só funciona no Netlify.
 
 ## Direção visual
@@ -57,15 +63,25 @@ formulário só funciona no Netlify.
   embaixo, fino abaixo do cabeçalho), no lugar de cartões com números grandes.
 - O único movimento automático é a entrada do somatório no herói.
 
-Os tokens ficam no topo de `assets/css/base.css`.
+Os tokens ficam no topo de `public/assets/css/base.css`.
 
 ## Publicar no Netlify
 
-**Opção rápida:** arraste esta pasta em https://app.netlify.com/drop
+Pelo GitHub: conecte o repositório em Netlify > Add new site > Import an existing project.
+O `netlify.toml` já define a pasta publicada (`public`), os cabeçalhos e o cache, então é só
+confirmar. A partir daí, todo push na `main` republica sozinho.
 
-**Opção com GitHub (recomendada):** suba esta pasta num repositório e conecte em
-Netlify > Add new site > Import an existing project. O `netlify.toml` já define a
-configuração, então é só confirmar. A partir daí, todo push na `main` republica sozinho.
+Não publique arrastando a pasta no Netlify Drop: assim o `netlify.toml` não vale, e o site
+sobe sem os cabeçalhos de segurança.
+
+## Segurança
+
+Os cabeçalhos ficam no `netlify.toml`, na regra `/*`, com um comentário para cada um:
+Content-Security-Policy (só conteúdo do próprio site), proteção contra moldura, Permissions-Policy,
+HSTS, nosniff e Referrer-Policy. Se entrar algo de fora (analytics, vídeo, fonte do Google), o
+domínio precisa entrar na Content-Security-Policy, senão o navegador bloqueia.
+
+Para conferir o site publicado: cole o endereço em https://securityheaders.com.
 
 ### Atenção com o histórico do git
 
@@ -86,10 +102,10 @@ Não funciona abrindo o arquivo local no navegador.
 O botão "Ver painéis" nos projetos abre uma galeria sem biblioteca externa.
 Para criar outra galeria:
 
-1. Crie uma pasta em `assets/img/projetos/SUA_CHAVE/` e coloque as imagens nela
-2. Em `assets/js/galerias.js`, acrescente um bloco novo no mesmo formato do `energia`,
+1. Crie uma pasta em `public/assets/img/projetos/SUA_CHAVE/` e coloque as imagens nela
+2. Em `public/assets/js/galerias.js`, acrescente um bloco novo no mesmo formato do `energia`,
    com `pasta: "assets/img/projetos/SUA_CHAVE/"`
-3. No card do projeto, no `index.html`, adicione o botão:
+3. No card do projeto, no `public/index.html`, adicione o botão:
    `<button class="repo lb-open" type="button" data-galeria="SUA_CHAVE">Ver painéis</button>`
 4. Rode os testes: eles avisam se alguma imagem ficou com o nome errado
 

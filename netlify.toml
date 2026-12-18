@@ -1,6 +1,7 @@
-# Site estático servido da raiz. Sem build.
+# Site estático, sem build. Só a pasta public/ vai para o ar:
+# README, testes, .claude/, .git e .venv ficam fora do site publicado.
 [build]
-  publish = "."
+  publish = "public"
 
 # O link antigo do currículo (antes da pasta assets/) continua funcionando,
 # para quem já recebeu o endereço não cair num 404.
@@ -44,9 +45,36 @@
     Cache-Control = "public, max-age=3600, must-revalidate"
 
 # O HTML precisa revalidar sempre, para a troca entrar no ar na hora.
+# "/" é a página principal: quem visita abre "/", não "/index.html".
+[[headers]]
+  for = "/"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
 [[headers]]
   for = "/*.html"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
+
+# Segurança, em todo endereço do site (inclusive "/").
+#
+# Content-Security-Policy: o navegador só aceita script, estilo, fonte e imagem
+#   vindos do próprio site. O site não carrega nada de fora nem tem script
+#   embutido no HTML, então nada legítimo é bloqueado. Se um dia entrar algo
+#   externo (analytics, vídeo, fonte do Google), o domínio precisa entrar aqui.
+#   form-action 'self': o formulário só envia para o próprio site (Netlify Forms).
+# frame-ancestors 'none' + X-Frame-Options: ninguém exibe o site dentro de outro
+#   site (proteção contra página falsa por cima da sua).
+# Permissions-Policy: desliga câmera, microfone, localização e afins.
+# Strict-Transport-Security: o navegador passa a usar só HTTPS neste domínio
+#   por um ano. Sem includeSubDomains/preload de propósito: são difíceis de
+#   desfazer e só valem quando todo subdomínio do domínio tem HTTPS.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Strict-Transport-Security = "max-age=31536000"
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+    X-Frame-Options = "DENY"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"

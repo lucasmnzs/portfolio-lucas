@@ -9,7 +9,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-INDEX = RAIZ / "index.html"
+SITE = RAIZ / "public"          # a pasta que vai para o ar (netlify.toml: publish)
+INDEX = SITE / "index.html"
 
 
 class _Coletor(HTMLParser):
@@ -46,7 +47,7 @@ def _coletar():
 class TestReferencias(unittest.TestCase):
     def test_arquivos_referenciados_no_html_existem(self):
         faltando = [v for _, _, v in _coletar().refs
-                    if _local(v) and not (RAIZ / v.split("#")[0]).is_file()]
+                    if _local(v) and not (SITE / v.split("#")[0]).is_file()]
         self.assertEqual(faltando, [], "arquivos citados no index.html que não existem")
 
     def test_ancoras_internas_apontam_para_ids_existentes(self):
@@ -65,7 +66,7 @@ class TestReferencias(unittest.TestCase):
 
     def test_urls_do_css_existem(self):
         faltando = []
-        for css in (RAIZ / "assets" / "css").glob("*.css"):
+        for css in (SITE / "assets" / "css").glob("*.css"):
             for url in re.findall(r'url\("?([^")]+)"?\)', css.read_text(encoding="utf-8")):
                 if _local(url) and not (css.parent / url).resolve().is_file():
                     faltando.append(f"{css.name}: {url}")
@@ -74,7 +75,7 @@ class TestReferencias(unittest.TestCase):
 
 class TestGalerias(unittest.TestCase):
     def setUp(self):
-        self.js = (RAIZ / "assets" / "js" / "galerias.js").read_text(encoding="utf-8")
+        self.js = (SITE / "assets" / "js" / "galerias.js").read_text(encoding="utf-8")
 
     def test_imagens_das_galerias_existem(self):
         faltando, conferidas = [], 0
@@ -83,7 +84,7 @@ class TestGalerias(unittest.TestCase):
             pasta = re.search(r'pasta:\s*"([^"]*)"', bloco).group(1)
             for src in re.findall(r'src:"([^"]+)"', bloco):
                 conferidas += 1
-                if not (RAIZ / pasta / src).is_file():
+                if not (SITE / pasta / src).is_file():
                     faltando.append(pasta + src)
         self.assertGreater(conferidas, 0, "nenhuma imagem encontrada em galerias.js")
         self.assertEqual(faltando, [])
@@ -92,6 +93,54 @@ class TestGalerias(unittest.TestCase):
         definidas = set(re.findall(r"\n  (\w+): \{", self.js))
         usadas = set(_coletar().galerias_usadas)
         self.assertEqual(sorted(usadas - definidas), [])
+
+
+class TestCabecalhosDeSeguranca(unittest.TestCase):
+    """Os cabeçalhos do netlify.toml precisam cobrir todo o site, inclusive "/"."""
+
+    def setUp(self):
+        import tomllib
+        with open(RAIZ / "netlify.toml", "rb") as f:
+            regras = tomllib.load(f).get("headers", [])
+        self.todos = next((r["values"] for r in regras if r["for"] == "/*"), {})
+
+    def test_protecoes_valem_para_o_site_inteiro(self):
+        for nome in ("Content-Security-Policy", "X-Frame-Options", "Permissions-Policy",
+                     "X-Content-Type-Options", "Referrer-Policy"):
+            self.assertIn(nome, self.todos, f'{nome} fora da regra "/*"')
+
+    def test_csp_bloqueia_moldura_e_conteudo_de_fora(self):
+        csp = self.todos.get("Content-Security-Policy", "")
+        for diretiva in ("default-src 'self'", "frame-ancestors 'none'",
+                         "object-src 'none'", "form-action 'self'"):
+            self.assertIn(diretiva, csp)
+        self.assertNotIn("unsafe-inline", csp)
+        self.assertNotIn("unsafe-eval", csp)
+
+    def test_html_sem_nada_que_a_csp_bloquearia(self):
+        # A CSP não permite estilo/script embutido nem recurso de outro domínio.
+        html = INDEX.read_text(encoding="utf-8")
+        self.assertNotIn("style=", html)
+        self.assertIsNone(re.search(r"\son[a-z]+=", html), "handler inline (onclick=...)")
+        externos = [v for t, a, v in _coletar().refs
+                    if t in ("script", "link", "img") and re.match(r"https?:", v)]
+        self.assertEqual(externos, [])
+
+
+class TestPublicacao(unittest.TestCase):
+    """Só o site vai para o ar: nada de README, testes, .claude, .git ou .venv."""
+
+    def test_netlify_publica_so_a_pasta_public(self):
+        import tomllib
+        with open(RAIZ / "netlify.toml", "rb") as f:
+            self.assertEqual(tomllib.load(f)["build"]["publish"], "public")
+
+    def test_pasta_public_so_tem_arquivos_do_site(self):
+        permitidos = {".html", ".css", ".js", ".woff2", ".png", ".jpg", ".webp", ".svg", ".pdf", ".ico", ".txt"}
+        intrusos = [str(p.relative_to(SITE)) for p in SITE.rglob("*")
+                    if p.is_file() and (p.suffix.lower() not in permitidos
+                                        or any(parte.startswith(".") for parte in p.relative_to(SITE).parts))]
+        self.assertEqual(intrusos, [], "arquivo que não é do site dentro de public/")
 
 
 class TestHigiene(unittest.TestCase):
