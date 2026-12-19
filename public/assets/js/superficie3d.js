@@ -187,8 +187,8 @@ export function iniciarSuperficie3D({ reduzido = false } = {}) {
       const p = (vh - r.top) / (r.height + vh);
       u.uPoeira.value = suave(0.0, 0.15, p);
       if (p > 0.24) chegar = true; else if (p < 0.08) chegar = false;
-      u.uTransforma.value = suave(0.36, 0.7, p);    // transformação lenta
-      u.uDiluir.value = suave(0.76, 0.95, p);
+      u.uTransforma.value = suave(0.34, 0.64, p);   // transformação lenta
+      u.uDiluir.value = suave(0.68, 0.99, p);       // saída longa e calma
     } else {
       // Computador: "entrada" vai de 0 a 1 enquanto a seção sobe até o topo da tela;
       // "trecho" vai de 0 a 1 enquanto o palco fica preso (do topo da seção no topo
@@ -202,8 +202,10 @@ export function iniciarSuperficie3D({ reduzido = false } = {}) {
       u.uPoeira.value = suave(0.0, 0.4, entrada);
       if (entrada > 0.6) chegar = true; else if (entrada < 0.2) chegar = false;
       // A transformação ocupa metade do trecho preso (o dobro de antes)
-      u.uTransforma.value = suave(0.2, 0.72, trecho);
-      u.uDiluir.value = suave(0.78, 0.98, trecho);
+      u.uTransforma.value = suave(0.18, 0.6, trecho);
+      // A saída ocupa o último terço do trecho (antes era um quinto), e os pontos sobem menos:
+      // o núcleo se desfaz devagar em vez de disparar para cima
+      u.uDiluir.value = suave(0.66, 1.0, trecho);
     }
   }
 
@@ -431,8 +433,8 @@ const VERTICE = /* glsl */ `
 
     // Saída: o caminho de volta, linha por linha e na mesma ordem: sobem e somem
     float ts = clamp((uDiluir * 1.6 - aAleat.x * 0.6) / 1.0, 0.0, 1.0);
-    float es = ts * ts * ts;
-    vec3 topo = vec3(pos.x, pos.y + 3.0 + aAleat.y * 0.4, pos.z);
+    float es = ts * ts;
+    vec3 topo = vec3(pos.x, pos.y + 2.0 + aAleat.y * 0.4, pos.z);
     pos = mix(pos, topo, es);
 
     vec4 mv = modelViewMatrix * vec4(pos, 1.0);

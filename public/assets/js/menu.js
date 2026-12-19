@@ -11,7 +11,8 @@
     barra.classList.toggle("menu-aberto", sim);
     document.body.classList.toggle("trava-rolagem", sim);
     botao.setAttribute("aria-expanded", sim ? "true" : "false");
-    botao.setAttribute("aria-label", sim ? "Fechar menu" : "Abrir menu");
+    var en = /^en/i.test(document.documentElement.lang);
+    botao.setAttribute("aria-label", sim ? (en ? "Close menu" : "Fechar menu") : (en ? "Open menu" : "Abrir menu"));
     if (sim) { var primeiro = painel.querySelector("a"); if (primeiro) primeiro.focus(); }
   }
   function aberto(){ return barra.classList.contains("menu-aberto"); }
