@@ -73,6 +73,34 @@ class TestReferencias(unittest.TestCase):
         self.assertEqual(faltando, [])
 
 
+class TestScriptsEBibliotecas(unittest.TestCase):
+    JS = SITE / "assets" / "js"
+
+    def test_imports_dos_modulos_existem(self):
+        # import "./x.js" e import("./x.js"): um nome errado derruba o 3D sem aviso
+        faltando = []
+        for js in self.JS.rglob("*.js"):
+            texto = js.read_text(encoding="utf-8")
+            for alvo in re.findall(r"""(?:from\s*|import\s*\(\s*)["'](\.{1,2}/[^"']+)["']""", texto):
+                if not (js.parent / alvo).resolve().is_file():
+                    faltando.append(f"{js.relative_to(SITE)}: {alvo}")
+        self.assertEqual(faltando, [])
+
+    def test_bibliotecas_de_fora_vem_com_licenca(self):
+        vendor = self.JS / "vendor"
+        for lib, arquivos in {"three": ("three.module.js", "three.core.js"), "lenis": ("lenis.min.js",)}.items():
+            with self.subTest(lib=lib):
+                for a in arquivos:
+                    self.assertTrue((vendor / a).is_file(), a)
+                self.assertTrue((vendor / f"{lib}.LICENSE.txt").is_file())
+
+    def test_camadas_do_simbolo_3d_existem(self):
+        # heroi3d.js lê as duas camadas para posicionar e colorir os pontos
+        texto = (self.JS / "heroi3d.js").read_text(encoding="utf-8")
+        for caminho in re.findall(r'"(assets/img/hero/[^"]+)"', texto):
+            self.assertTrue((SITE / caminho).is_file(), caminho)
+
+
 class TestGalerias(unittest.TestCase):
     def setUp(self):
         self.js = (SITE / "assets" / "js" / "galerias.js").read_text(encoding="utf-8")
