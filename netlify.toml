@@ -53,6 +53,12 @@
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
 
+# A versão em inglês (en.html) também abre em "/en", sem a extensão.
+[[headers]]
+  for = "/en"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
 [[headers]]
   for = "/*.html"
   [headers.values]

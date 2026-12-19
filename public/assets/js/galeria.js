@@ -15,8 +15,11 @@
       hint = document.getElementById("lbHint");
   var atual = null, i = 0, voltarPara = null;
 
-  var DICA_ENCAIXADA = "Clique na imagem para ver em tamanho real";
-  var DICA_ZOOM = "Arraste para percorrer. Clique de novo para encaixar na tela";
+  // Página em inglês (en.html): textos e legendas vêm dos campos "...En" de galerias.js
+  var EN = /^en/i.test(document.documentElement.lang);
+  function txt(o, campo){ return (EN && o[campo + "En"]) || o[campo]; }
+  var DICA_ENCAIXADA = EN ? "Click the image to see it full size" : "Clique na imagem para ver em tamanho real";
+  var DICA_ZOOM = EN ? "Drag to pan. Click again to fit the screen" : "Arraste para percorrer. Clique de novo para encaixar na tela";
 
   function semZoom(){
     stage.classList.remove("is-zoom");
@@ -32,8 +35,8 @@
   function pintar(){
     var it = atual.itens[i];
     img.src = (atual.pasta || "") + it.src;
-    img.alt = it.cap;
-    cap.textContent = it.cap;
+    img.alt = txt(it, "cap");
+    cap.textContent = txt(it, "cap");
     semZoom();
     prev.disabled = (i === 0);
     next.disabled = (i === atual.itens.length - 1);
@@ -50,13 +53,13 @@
     atual = GALERIAS[chave];
     if(!atual) return;
     voltarPara = origem || null;
-    tit.textContent = atual.titulo;
-    nota.textContent = atual.nota;
+    tit.textContent = txt(atual, "titulo");
+    nota.textContent = txt(atual, "nota");
     pills.innerHTML = "";
     atual.itens.forEach(function(_, n){
       var b = document.createElement("button");
       b.type = "button"; b.className = "lb-pill"; b.textContent = String(n+1);
-      b.setAttribute("aria-label", "Ir para a imagem " + (n+1));
+      b.setAttribute("aria-label", (EN ? "Go to image " : "Ir para a imagem ") + (n+1));
       b.addEventListener("click", function(){ ir(n); });
       pills.appendChild(b);
     });

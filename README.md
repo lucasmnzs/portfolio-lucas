@@ -9,6 +9,7 @@ Site estático de uma página. Sem build: é só HTML, CSS, JS e as fontes. As d
 netlify.toml                       publicação, cache, cabeçalhos de segurança e redirecionamento
 public/                            o site: só esta pasta vai para o ar
  index.html                        a página (só marcação)
+ en.html                           a mesma página em inglês (abre também em /en)
  assets/
   css/
     base.css                       fontes, tokens de cor e tipografia, reset, botões
@@ -133,3 +134,14 @@ Para criar outra galeria:
 
 As imagens só são baixadas quando a galeria abre, então acrescentar galerias não deixa a
 página inicial mais pesada.
+
+## Duas línguas
+
+O site existe em português (`public/index.html`) e em inglês (`public/en.html`), com um
+seletor PT/EN discreto na barra do topo. São duas páginas estáticas com a mesma estrutura:
+**toda mudança de conteúdo (currículo, projeto novo) precisa entrar nas duas**. Os testes
+avisam se uma página tiver um id, link, galeria ou campo de formulário que a outra não tem.
+
+As legendas das galerias em inglês ficam em `assets/js/galerias.js`, nos campos que
+terminam em `En` (`tituloEn`, `notaEn`, `capEn`). O PDF do currículo é um só, em português;
+a página em inglês avisa isso.

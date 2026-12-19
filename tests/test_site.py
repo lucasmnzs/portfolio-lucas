@@ -11,6 +11,8 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 SITE = RAIZ / "public"          # a pasta que vai para o ar (netlify.toml: publish)
 INDEX = SITE / "index.html"
+EN = SITE / "en.html"           # a mesma página, em inglês
+PAGINAS = (INDEX, EN)
 
 
 class _Coletor(HTMLParser):
@@ -38,31 +40,64 @@ def _local(url):
     return not re.match(r"^(https?:|mailto:|tel:|#|data:)", url)
 
 
-def _coletar():
+def _coletar(pagina=INDEX):
     c = _Coletor()
-    c.feed(INDEX.read_text(encoding="utf-8"))
+    c.feed(pagina.read_text(encoding="utf-8"))
     return c
 
 
 class TestReferencias(unittest.TestCase):
     def test_arquivos_referenciados_no_html_existem(self):
-        faltando = [v for _, _, v in _coletar().refs
-                    if _local(v) and not (SITE / v.split("#")[0]).is_file()]
-        self.assertEqual(faltando, [], "arquivos citados no index.html que não existem")
+        for pagina in PAGINAS:
+            with self.subTest(pagina=pagina.name):
+                # "./" é a página em português (index.html)
+                faltando = [v for _, _, v in _coletar(pagina).refs
+                            if _local(v) and v != "./" and not (SITE / v.split("#")[0]).is_file()]
+                self.assertEqual(faltando, [], f"arquivos citados no {pagina.name} que não existem")
 
     def test_ancoras_internas_apontam_para_ids_existentes(self):
-        c = _coletar()
-        ancoras = {v[1:] for _, _, v in c.refs if v.startswith("#") and len(v) > 1}
-        self.assertEqual(sorted(ancoras - set(c.ids)), [])
+        for pagina in PAGINAS:
+            with self.subTest(pagina=pagina.name):
+                c = _coletar(pagina)
+                ancoras = {v[1:] for _, _, v in c.refs if v.startswith("#") and len(v) > 1}
+                self.assertEqual(sorted(ancoras - set(c.ids)), [])
 
     def test_ids_unicos(self):
-        ids = _coletar().ids
-        repetidos = sorted({i for i in ids if ids.count(i) > 1})
-        self.assertEqual(repetidos, [])
+        for pagina in PAGINAS:
+            with self.subTest(pagina=pagina.name):
+                ids = _coletar(pagina).ids
+                repetidos = sorted({i for i in ids if ids.count(i) > 1})
+                self.assertEqual(repetidos, [])
 
     def test_aria_controls_apontam_para_ids(self):
-        c = _coletar()
-        self.assertEqual(sorted(set(c.aria_controls) - set(c.ids)), [])
+        for pagina in PAGINAS:
+            with self.subTest(pagina=pagina.name):
+                c = _coletar(pagina)
+                self.assertEqual(sorted(set(c.aria_controls) - set(c.ids)), [])
+
+
+class TestIdiomas(unittest.TestCase):
+    """As duas páginas precisam andar juntas: mesma estrutura, idioma certo, seletor apontando uma para a outra."""
+
+    def test_paginas_tem_a_mesma_estrutura(self):
+        # Mesmos ids e mesmos links: quem atualizar uma página e esquecer a outra é avisado
+        pt, en = _coletar(INDEX), _coletar(EN)
+        self.assertEqual(pt.ids, en.ids)
+        self.assertEqual([v for _, _, v in pt.refs if not v.startswith("https://wa.me/")],
+                         [v for _, _, v in en.refs if not v.startswith("https://wa.me/")])
+        self.assertEqual(pt.galerias_usadas, en.galerias_usadas)
+
+    def test_idioma_declarado_e_seletor(self):
+        for pagina, lang, atual in ((INDEX, "pt-BR", "./"), (EN, "en", "en.html")):
+            with self.subTest(pagina=pagina.name):
+                html = pagina.read_text(encoding="utf-8")
+                self.assertIn(f'<html lang="{lang}">', html)
+                self.assertRegex(html, rf'<a href="{re.escape(atual)}"[^>]*aria-current="page"')
+
+    def test_formulario_igual_nas_duas(self):
+        # O Netlify Forms junta os envios pelo nome do formulário e dos campos
+        campos = lambda p: re.findall(r'name="([^"]+)"', p.read_text(encoding="utf-8"))
+        self.assertEqual(campos(INDEX), campos(EN))
 
     def test_urls_do_css_existem(self):
         faltando = []
@@ -147,12 +182,14 @@ class TestCabecalhosDeSeguranca(unittest.TestCase):
 
     def test_html_sem_nada_que_a_csp_bloquearia(self):
         # A CSP não permite estilo/script embutido nem recurso de outro domínio.
-        html = INDEX.read_text(encoding="utf-8")
-        self.assertNotIn("style=", html)
-        self.assertIsNone(re.search(r"\son[a-z]+=", html), "handler inline (onclick=...)")
-        externos = [v for t, a, v in _coletar().refs
-                    if t in ("script", "link", "img") and re.match(r"https?:", v)]
-        self.assertEqual(externos, [])
+        for pagina in PAGINAS:
+            with self.subTest(pagina=pagina.name):
+                html = pagina.read_text(encoding="utf-8")
+                self.assertNotIn("style=", html)
+                self.assertIsNone(re.search(r"\son[a-z]+=", html), "handler inline (onclick=...)")
+                externos = [v for t, a, v in _coletar(pagina).refs
+                            if t in ("script", "link", "img") and re.match(r"https?:", v)]
+                self.assertEqual(externos, [])
 
 
 class TestPublicacao(unittest.TestCase):
@@ -177,7 +214,7 @@ class TestPublicacao(unittest.TestCase):
         with open(RAIZ / "netlify.toml", "rb") as f:
             regras = {r["for"]: r.get("values", {}).get("Cache-Control", "")
                       for r in tomllib.load(f).get("headers", [])}
-        for caminho in ("/", "/*.html", "/assets/css/*", "/assets/js/*"):
+        for caminho in ("/", "/en", "/*.html", "/assets/css/*", "/assets/js/*"):
             with self.subTest(caminho=caminho):
                 self.assertIn(caminho, regras)
                 self.assertIn("max-age=0", regras[caminho])
@@ -192,9 +229,11 @@ class TestHigiene(unittest.TestCase):
         self.assertEqual(proibidos, [], "capturas sem tarja não podem ficar na pasta do site")
 
     def test_html_sem_estilo_ou_script_embutido(self):
-        html = INDEX.read_text(encoding="utf-8")
-        self.assertNotIn("<style", html)
-        self.assertIsNone(re.search(r"<script>(?!\s*</script>)", html))
+        for pagina in PAGINAS:
+            with self.subTest(pagina=pagina.name):
+                html = pagina.read_text(encoding="utf-8")
+                self.assertNotIn("<style", html)
+                self.assertIsNone(re.search(r"<script>(?!\s*</script>)", html))
 
 
 if __name__ == "__main__":
