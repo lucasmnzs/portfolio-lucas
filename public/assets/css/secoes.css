@@ -81,69 +81,74 @@ body.trava-rolagem{overflow:hidden;}
   background:var(--tinta);color:var(--papel-claro);
   padding-block:clamp(3.5rem,8vw,6rem) clamp(4rem,9vw,7rem);
 }
-/* O símbolo: Σ e integral em cromo, atrás do texto. É o único momento de movimento
-   automático da página: as duas formas se montam no centro ao carregar. */
+/* O símbolo: Σ e integral feitos de pontos de luz (heroi3d.js), à direita do texto.
+   O canvas cobre o herói inteiro; a imagem em cromo é a reserva para quem não tem
+   WebGL ou pediu movimento reduzido. */
+.hero{min-height:calc(100svh - 60px);padding-block:0;display:flex;flex-direction:column;justify-content:center;}
+.hero-canvas{
+  position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;
+  pointer-events:none;opacity:0;transition:opacity 1.2s ease;
+}
+.hero.heroi-3d .hero-canvas{opacity:1;}
 .hero-simbolo{
-  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-  height:clamp(340px,97%,790px);aspect-ratio:790/1105;opacity:.5;
+  position:absolute;top:44%;left:73%;transform:translate(-50%,-50%);
+  height:clamp(320px,72%,700px);aspect-ratio:790/1105;opacity:.55;
   pointer-events:none;user-select:none;z-index:0;
+  transition:opacity .8s ease;
 }
 .hero-simbolo img{position:absolute;inset:0;width:100%;height:100%;}
-/* Sem animação (movimento reduzido), só a imagem original aparece */
-.hero-simbolo .simbolo-sigma,.hero-simbolo .simbolo-integral{display:none;}
+/* Com movimento, a imagem só aparece se o 3D não puder rodar */
+.mov .hero-simbolo{opacity:0;}
+.mov.sem-3d .hero-simbolo{opacity:.55;}
+.hero.heroi-3d .hero-simbolo{display:none;}
+
+/* Véu à esquerda: garante a leitura do texto sobre os pontos */
 .hero::before{
   content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:linear-gradient(93deg,
-    rgba(20,39,60,.96) 0%, rgba(20,39,60,.90) 24%, rgba(20,39,60,.60) 36%,
-    rgba(20,39,60,.14) 44%, rgba(20,39,60,0) 52%);
+  background:
+    radial-gradient(ellipse 60% 70% at 74% 42%, rgba(46,90,134,.22), transparent 70%),
+    linear-gradient(90deg, rgba(20,39,60,.92) 0%, rgba(20,39,60,.7) 30%, rgba(20,39,60,0) 55%);
 }
 .hero > .wrap{position:relative;z-index:2;}
-
-/* Montagem lenta: a integral vem da esquerda, o Σ da direita, e os dois deslizam
-   devagar até se encaixar (0 a 3,8s). A integral parte 0,3s depois e chega junto,
-   como quem pousa por cima. Aos 3,8s a imagem original assume, idêntica às camadas.
-   Vale em qualquer tela; o herói corta o que sai pelas bordas (overflow:hidden). */
-@media(prefers-reduced-motion:no-preference){
-  .hero-simbolo .simbolo-sigma,.hero-simbolo .simbolo-integral{display:block;}
-  .simbolo-sigma{animation:vem-da-direita 3.8s cubic-bezier(.45,.1,.35,1) both;}
-  .simbolo-integral{animation:vem-da-esquerda 3.5s cubic-bezier(.45,.1,.35,1) .3s both;}
-  .simbolo-final{animation:assume .4s linear 3.8s both;}
-  @keyframes vem-da-direita{from{opacity:0;transform:translateX(70%);}
-                            18%{opacity:1;}
-                            to{opacity:1;transform:none;}}
-  @keyframes vem-da-esquerda{from{opacity:0;transform:translateX(-70%) rotate(-6deg);}
-                             18%{opacity:1;}
-                             to{opacity:1;transform:none;}}
-  @keyframes assume{from{opacity:0;}to{opacity:1;}}
-}
 @media(max-width:900px){
-  .hero-simbolo{left:80%;height:clamp(230px,44%,360px);opacity:.3;}
-  .hero::before{background:linear-gradient(96deg,
-    rgba(20,39,60,.96) 0%, rgba(20,39,60,.92) 40%, rgba(20,39,60,.72) 62%,
-    rgba(20,39,60,.30) 80%, rgba(20,39,60,0) 96%);}
+  .hero-simbolo{left:50%;top:calc(60px + 20svh);height:34svh;}
+  .mov.sem-3d .hero-simbolo{opacity:.3;}
+  .hero::before{background:linear-gradient(180deg, rgba(20,39,60,0) 0, rgba(20,39,60,0) 30svh, rgba(20,39,60,.8) 48svh, rgba(20,39,60,.9) 100%);}
 }
 
-.hero-grid{display:grid;grid-template-columns:1.35fr .9fr;gap:clamp(2rem,5vw,4.5rem);align-items:end;}
-@media(max-width:900px){.hero-grid{grid-template-columns:1fr;align-items:start;}}
+.hero-grid{flex:1;display:flex;align-items:center;padding-block:clamp(2rem,6vh,4rem);}
+.hero-texto{max-width:min(640px,56%);}
+@media(max-width:900px){
+  .hero-grid{align-items:flex-end;padding-top:clamp(14rem,44svh,22rem);}
+  .hero-texto{max-width:none;}
+}
 
-.hero h1{font-size:var(--t-5);letter-spacing:-0.035em;line-height:1.02;margin-bottom:1.3rem;}
+.hero h1{font-size:clamp(2.6rem,6.2vw,5rem);letter-spacing:-0.04em;line-height:1;margin-bottom:1.4rem;}
 .hero .papel{
   font-family:var(--sans);font-weight:600;font-size:clamp(1rem,1.9vw,1.2rem);
   color:var(--marcador);margin-bottom:1.4rem;letter-spacing:-0.01em;
 }
 .hero .lede{
-  font-size:clamp(1.05rem,2vw,1.25rem);line-height:1.6;
+  font-size:clamp(1.05rem,1.8vw,1.22rem);line-height:1.6;
   color:#DCE5EC;max-width:46ch;margin-bottom:2.2rem;
 }
 .cta-row{display:flex;flex-wrap:wrap;gap:.85rem;}
 
-/* Tabela de resumo, no formato de tabela de artigo estatístico:
-   filete grosso em cima e embaixo, filete fino abaixo do cabeçalho. */
+/* O grifo em "evidência": a marca âmbar de quem grifa o resultado num relatório */
+.grifo{position:relative;isolation:isolate;white-space:nowrap;}
+.grifo::before{
+  content:"";position:absolute;z-index:-1;left:-.02em;right:-.02em;bottom:.1em;height:.26em;
+  background:var(--marcador);opacity:.72;transform-origin:0 50%;
+}
+
+/* Tabela 1, agora uma faixa na base do herói: no formato de tabela de artigo
+   estatístico, com filete grosso em cima e embaixo e fino abaixo do cabeçalho. */
+.hero-dados{padding-bottom:clamp(1.5rem,4vh,2.5rem);}
 .resumo{
-  width:100%;border-collapse:collapse;
+  width:100%;border-collapse:collapse;table-layout:fixed;
   font-family:var(--serif);font-size:1rem;color:#E6EDF3;
-  background:rgba(12,26,41,.72);
-  backdrop-filter:blur(10px) saturate(1.1);-webkit-backdrop-filter:blur(10px) saturate(1.1);
+  background:rgba(12,26,41,.55);
+  backdrop-filter:blur(12px) saturate(1.1);-webkit-backdrop-filter:blur(12px) saturate(1.1);
   border-top:2px solid #E6EDF3;border-bottom:2px solid #E6EDF3;
 }
 .resumo caption{
@@ -151,20 +156,34 @@ body.trava-rolagem{overflow:hidden;}
   font-family:var(--serif);font-style:italic;font-size:.95rem;color:var(--apagado-escuro);
   padding-bottom:.6rem;
 }
-.resumo th,.resumo td{padding:.62rem .9rem;text-align:left;vertical-align:baseline;}
+.resumo th,.resumo td{padding:.7rem 1rem;text-align:left;vertical-align:top;}
 .resumo thead th{
   font-family:var(--sans);font-size:.78rem;font-weight:600;color:var(--apagado-escuro);
   border-bottom:1px solid rgba(230,237,243,.55);
 }
-.resumo thead th:last-child{text-align:right;}
-.resumo tbody th{font-weight:400;}
 .resumo td{
-  text-align:right;white-space:nowrap;
-  font-variant-numeric:lining-nums tabular-nums;font-weight:600;color:#fff;
+  font-family:var(--sans);font-weight:800;letter-spacing:-0.03em;color:#fff;
+  font-size:clamp(1.15rem,2.2vw,1.6rem);line-height:1.15;
+  font-variant-numeric:lining-nums tabular-nums;padding-block:.9rem 1rem;
 }
-.resumo td small{display:block;font-weight:400;color:var(--apagado-escuro);font-size:.82rem;line-height:1.3;}
-.resumo tbody tr:first-child th,.resumo tbody tr:first-child td{padding-top:.85rem;}
-.resumo tbody tr:last-child th,.resumo tbody tr:last-child td{padding-bottom:.85rem;}
+.resumo td .num{color:var(--marcador);font-size:1.35em;}
+.resumo td small{
+  display:block;margin-top:.3rem;font-family:var(--serif);font-weight:400;letter-spacing:0;
+  color:var(--apagado-escuro);font-size:.85rem;line-height:1.3;
+}
+.resumo th + th,.resumo td + td{border-left:1px solid rgba(230,237,243,.12);}
+/* Celular: o cabeçalho some e cada célula leva o próprio rótulo, em duas colunas */
+@media(max-width:760px){
+  .resumo thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+  .resumo tbody tr{display:grid;grid-template-columns:1fr 1fr;}
+  .resumo td{border-left:0 !important;border-top:1px solid rgba(230,237,243,.12);}
+  .resumo td:first-child,.resumo td:nth-child(2){border-top:0;}
+  .resumo td::before{
+    content:attr(data-rotulo);display:block;margin-bottom:.35rem;
+    font-family:var(--sans);font-size:.72rem;font-weight:600;letter-spacing:0;color:var(--apagado-escuro);
+  }
+  .resumo td:last-child{grid-column:1 / -1;}
+}
 
 /* ---------- ferramentas ---------- */
 .ferramentas{background:var(--tinta-funda);color:var(--apagado-escuro);padding-block:1.8rem;}
@@ -194,7 +213,56 @@ section[id]{scroll-margin-top:76px;}
 .svc li::marker{color:var(--azul);}
 
 /* ---------- projetos recolhíveis ---------- */
-#projetos{padding-top:0;}
+/* Projetos ficam no escuro, entre duas seções claras: o meio da página ganha peso.
+   A lista fica à esquerda; à direita, a superfície 3D presa na tela enquanto a lista passa. */
+#projetos{
+  position:relative;color:var(--papel-claro);overflow-x:clip;
+  background:
+    radial-gradient(ellipse 55% 45% at 78% 30%, rgba(46,90,134,.22), transparent 70%),
+    linear-gradient(180deg, #0A1520 0%, var(--tinta-funda) 100%);
+}
+.proj-layout{
+  display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  grid-template-areas:"head visual" "lista visual";
+  column-gap:clamp(1.5rem,4vw,3.5rem);align-items:start;
+}
+.proj-layout > .sec-head{grid-area:head;}
+.proj-layout > .proj{grid-area:lista;}
+.proj-visual{grid-area:visual;align-self:stretch;position:relative;}
+/* O palco fica preso na tela; o canvas passa da coluna até a borda direita da janela */
+.proj-palco{position:sticky;top:60px;height:calc(100svh - 60px);}
+.proj-canvas{
+  position:absolute;top:0;left:0;height:100%;display:block;
+  width:calc(100% + max(var(--gut), (100vw - 1180px) / 2));
+}
+@media(max-width:900px){
+  .proj-layout{grid-template-columns:1fr;grid-template-areas:"head" "visual" "lista";}
+  .proj-visual{align-self:auto;margin-inline:calc(-1 * var(--gut));margin-bottom:1.5rem;}
+  .proj-palco{position:relative;top:0;height:clamp(260px,78vw,440px);}
+  .proj-canvas{width:100%;}
+}
+
+/* Sem WebGL, a coluna da superfície some e a lista ocupa a largura toda */
+.sem-superficie .proj-visual{display:none;}
+.sem-superficie .proj-layout{grid-template-columns:1fr;grid-template-areas:"head" "lista";}
+
+#projetos .sec-head h2{color:#fff;}
+#projetos .sec-head p{color:#B9C9D6;}
+#projetos .proj{border-top-color:var(--linha-escura);}
+#projetos .proj-item{border-bottom-color:var(--linha-escura);}
+#projetos .proj-tt{color:#fff;}
+#projetos .proj-tt .grifavel{background-image:linear-gradient(rgba(232,169,58,.34),rgba(232,169,58,.34));}
+#projetos .chev{border-color:var(--linha-escura);}
+#projetos .chev::before{border-color:var(--azul-claro);}
+#projetos .proj-toggle:hover .chev{border-color:var(--azul-claro);}
+#projetos .proj-tags span{color:var(--azul-claro);border-color:rgba(143,179,212,.28);background:rgba(143,179,212,.07);}
+#projetos .par dt{color:var(--apagado-escuro);}
+#projetos .par dd{color:#D5E0E8;}
+#projetos .par .out{color:#fff;background:rgba(232,169,58,.13);}
+#projetos .repo{color:var(--azul-claro);border-bottom-color:rgba(143,179,212,.35);}
+#projetos .repo:hover{border-bottom-color:var(--azul-claro);}
+#projetos .repo-note{color:var(--apagado-escuro);}
+#projetos :focus-visible{outline-color:var(--marcador);}
 .proj{border-top:1px solid var(--linha);}
 .proj-item{display:block;border-bottom:1px solid var(--linha);}
 .proj-h{margin:0;}
@@ -206,12 +274,17 @@ section[id]{scroll-margin-top:76px;}
 .proj-tt{
   font-family:var(--sans);font-weight:800;letter-spacing:-0.03em;line-height:1.15;
   font-size:clamp(1.3rem,2.4vw,1.75rem);color:var(--tinta);
+}
+/* Ao passar o mouse, o título é grifado como num relatório impresso.
+   O grifo fica no texto em linha (não no título, que o botão flex transforma em bloco):
+   assim ele é pintado linha por linha, e "clone" faz cada linha ganhar o grifo inteiro. */
+.proj-tt .grifavel{
   background:linear-gradient(var(--marcador-fundo),var(--marcador-fundo)) no-repeat 0 100% / 0 45%;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
   transition:background-size .3s cubic-bezier(.22,.8,.3,1);
 }
-/* Ao passar o mouse, o título é grifado como num relatório impresso */
-.proj-toggle:hover .proj-tt,
-.proj-item.is-open .proj-tt{background-size:100% 45%;}
+.proj-toggle:hover .grifavel,
+.proj-item.is-open .grifavel{background-size:100% 45%;}
 .chev{
   flex:none;width:34px;height:34px;margin-top:.2rem;border-radius:50%;
   border:1.5px solid var(--linha);display:grid;place-items:center;
