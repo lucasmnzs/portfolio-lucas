@@ -229,17 +229,20 @@ section[id]{scroll-margin-top:76px;}
 .proj-layout > .sec-head{grid-area:head;}
 .proj-layout > .proj{grid-area:lista;}
 .proj-visual{grid-area:visual;align-self:stretch;position:relative;}
-/* O palco fica preso na tela; o canvas passa da coluna até a borda direita da janela */
+/* O palco fica preso na tela. O canvas ocupa a largura toda da janela, por trás do texto,
+   como no herói: as partículas passam atrás da lista em vez de serem cortadas na coluna.
+   A cena continua enquadrada na coluna da direita (deslocamento da câmera no JS). */
 .proj-palco{position:sticky;top:60px;height:calc(100svh - 60px);}
 .proj-canvas{
-  position:absolute;top:0;left:0;height:100%;display:block;
-  width:calc(100% + max(var(--gut), (100vw - 1180px) / 2));
+  position:absolute;top:0;height:100%;display:block;pointer-events:none;
+  right:calc(-1 * max(var(--gut), (100vw - 1180px) / 2));width:100vw;
 }
+.proj-layout > .sec-head,.proj-layout > .proj{position:relative;z-index:1;}
 @media(max-width:900px){
   .proj-layout{grid-template-columns:1fr;grid-template-areas:"head" "visual" "lista";}
   .proj-visual{align-self:auto;margin-inline:calc(-1 * var(--gut));margin-bottom:1.5rem;}
   .proj-palco{position:relative;top:0;height:clamp(260px,78vw,440px);}
-  .proj-canvas{width:100%;}
+  .proj-canvas{right:0;width:100%;}
 }
 
 /* Sem WebGL, a coluna da superfície some e a lista ocupa a largura toda */

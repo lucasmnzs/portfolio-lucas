@@ -99,6 +99,8 @@ export function iniciarSuperficie3D({ reduzido = false } = {}) {
     uTransforma: { value: 0 }, uDiluir: { value: 0 },
     uPixel: { value: razao }, uTamanho: { value: fraco ? 3.0 : 2.8 },
     uMouse: { value: new THREE.Vector2(99, 99) }, uMouseForca: { value: 0 }, uEhLinha: { value: 0 },
+    uPoeira: { value: reduzido ? 1 : 0 },
+    uRaioOrig: { value: new THREE.Vector3() }, uRaioDir: { value: new THREE.Vector3(0, 0, -1) }, uEmpurra: { value: 0 },
     uEscalaSup: { value: ESCALA_SUP },
     uNucleo: { value: NUCLEO }, uRaioNucleo: { value: RAIO_NUCLEO }, uFontes: { value: FONTES },
   };
@@ -128,7 +130,20 @@ export function iniciarSuperficie3D({ reduzido = false } = {}) {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h) return;
     renderer.setSize(w, h, false);
-    camera.aspect = w / h;
+    // No computador o canvas vai da borda esquerda à direita da janela, mas a cena é
+    // enquadrada como se ele começasse na coluna da direita: a câmera vê a coluna e o
+    // resto da tela é só a continuação da mesma vista, por trás do texto.
+    let quadroL = w, desloc = 0;
+    if (!estreito()) {
+      const rc = canvas.getBoundingClientRect(), rp = palco.getBoundingClientRect();
+      if (rc.width && rp.width) {
+        quadroL = Math.min(w, Math.max(1, rc.right - rp.left) * (w / rc.width));
+        desloc = (rc.left - rp.left) * (w / rc.width);
+      }
+    }
+    camera.aspect = quadroL / h;
+    if (quadroL < w) camera.setViewOffset(quadroL, h, desloc, 0, w, h);
+    else camera.clearViewOffset();
     // Vista de cima, a uns 36 graus, e afastada até o plano (girado na diagonal) caber
     const meiaLarg = 2.15, tg = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     const dist = Math.max(5.6, meiaLarg / (tg * camera.aspect));
@@ -144,11 +159,11 @@ export function iniciarSuperficie3D({ reduzido = false } = {}) {
   const alvo = new THREE.Vector2(), ndc = new THREE.Vector2(), ponto = new THREE.Vector3();
   const raio = new THREE.Raycaster(), chao = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
   const inversa = new THREE.Matrix4();
-  let dentro = false, forca = 0;
+  let dentro = false, forca = 0, sobre = false, empurra = 0;
   secao.addEventListener("pointermove", (e) => {
     const r = canvas.getBoundingClientRect();
     ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height * 2 - 1));
-    dentro = Math.abs(ndc.x) <= 1 && Math.abs(ndc.y) <= 1;
+    dentro = sobre = Math.abs(ndc.x) <= 1 && Math.abs(ndc.y) <= 1;
     if (!dentro) return;
     raio.setFromCamera(ndc, camera);
     if (raio.ray.intersectPlane(chao, ponto)) {
@@ -157,9 +172,11 @@ export function iniciarSuperficie3D({ reduzido = false } = {}) {
       if (Math.abs(alvo.x) > LARG / 2 || Math.abs(alvo.y) > PROF / 2) dentro = false;
     }
   });
-  secao.addEventListener("pointerleave", () => { dentro = false; });
+  secao.addEventListener("pointerleave", () => { dentro = sobre = false; });
 
   /* ---------- rolagem → fases ---------- */
+  let chegar = false;
+  const DURACAO = 2.4;   // segundos da montagem: cada ponto voa ~1,5 s, em instantes diferentes
   const suave = (a, b, x) => { const t = Math.min(Math.max((x - a) / (b - a), 0), 1); return t * t * (3 - 2 * t); };
   function fases() {
     if (reduzido) return;
@@ -168,8 +185,8 @@ export function iniciarSuperficie3D({ reduzido = false } = {}) {
       // Celular: o palco não fica preso, então tudo acontece enquanto ele atravessa a tela
       const r = palco.getBoundingClientRect();
       const p = (vh - r.top) / (r.height + vh);
-      u.uForma.value = suave(0.05, 0.3, p);
-      u.uPicos.value = suave(0.12, 0.34, p);        // sobe enquanto as linhas ainda pousam
+      u.uPoeira.value = suave(0.0, 0.15, p);
+      if (p > 0.24) chegar = true; else if (p < 0.08) chegar = false;
       u.uTransforma.value = suave(0.36, 0.7, p);    // transformação lenta
       u.uDiluir.value = suave(0.76, 0.95, p);
     } else {
@@ -179,10 +196,11 @@ export function iniciarSuperficie3D({ reduzido = false } = {}) {
       const r = secao.getBoundingClientRect();
       const entrada = (vh - r.top) / vh;
       const trecho = -r.top / Math.max(r.height - vh, 1);
-      // Os pontos se juntam enquanto o quadro entra na tela e terminam logo depois que ele prende
-      u.uForma.value = suave(0.35, 1.0, entrada) * 0.8 + suave(0.0, 0.1, trecho) * 0.2;
-      // Os picos sobem enquanto as linhas ainda pousam: o plano não fica parado e liso
-      u.uPicos.value = suave(0.6, 1.0, entrada) * 0.6 + suave(0.0, 0.1, trecho) * 0.4;
+      // A poeira acende enquanto a seção entra. A montagem não segue a rolagem quadro a
+      // quadro: ela dispara quando a seção passa de um ponto da tela e corre no próprio tempo,
+      // como o símbolo do herói. Voltando bem para cima, a forma se desfaz em poeira de novo.
+      u.uPoeira.value = suave(0.0, 0.4, entrada);
+      if (entrada > 0.6) chegar = true; else if (entrada < 0.2) chegar = false;
       // A transformação ocupa metade do trecho preso (o dobro de antes)
       u.uTransforma.value = suave(0.2, 0.72, trecho);
       u.uDiluir.value = suave(0.78, 0.98, trecho);
@@ -203,6 +221,22 @@ export function iniciarSuperficie3D({ reduzido = false } = {}) {
     if (!reduzido) tempo += dt;
     u.uTempo.value = tempo;
     fases();
+    if (!reduzido) {
+      const passo = dt / DURACAO;
+      u.uForma.value = Math.min(Math.max(u.uForma.value + (chegar ? passo : -passo), 0), 1);
+      // os picos sobem enquanto os pontos ainda pousam
+      u.uPicos.value = suave(0.4, 1.0, u.uForma.value);
+    }
+
+    // Poeira: o raio do mouse, em coordenadas do grupo, empurra os pontos soltos
+    empurra += ((sobre ? 1 : 0) - empurra) * (1 - Math.pow(0.05, dt));
+    u.uEmpurra.value = reduzido ? 0 : empurra;
+    if (sobre) {
+      raio.setFromCamera(ndc, camera);
+      inversa.copy(grupo.matrixWorld).invert();
+      u.uRaioOrig.value.copy(raio.ray.origin).applyMatrix4(inversa);
+      u.uRaioDir.value.copy(raio.ray.direction).transformDirection(inversa);
+    }
 
     forca += ((dentro ? 1 : 0) - forca) * (1 - Math.pow(0.03, dt));
     u.uMouseForca.value = reduzido ? 0 : forca * (1 - u.uTransforma.value);
@@ -294,7 +328,8 @@ function texturaBloco(icone) {
 /* ================= shaders ================= */
 
 const VERTICE = /* glsl */ `
-  uniform float uTempo, uForma, uPicos, uTransforma, uDiluir, uPixel, uTamanho, uMouseForca, uRaioNucleo, uEscalaSup;
+  uniform float uTempo, uForma, uPicos, uTransforma, uDiluir, uPixel, uTamanho, uMouseForca, uRaioNucleo, uEscalaSup, uPoeira, uEmpurra;
+  uniform vec3 uRaioOrig, uRaioDir;
   uniform vec2 uMouse;
   uniform vec3 uNucleo;
   uniform vec3 uFontes[6];
@@ -376,7 +411,19 @@ const VERTICE = /* glsl */ `
     float e = 1.0 - pow(1.0 - t, 3.0);
     float az = aAleat.y * 6.2831, inc = acos(2.0 * aAleat.z - 1.0);
     float raioNuvem = 0.9 + r3 * 1.7;
-    vec3 inicio = vec3(0.0, 0.55, 0.0) + raioNuvem * vec3(sin(inc) * cos(az), cos(inc) * 0.7, sin(inc) * sin(az));
+    vec3 inicio = raioNuvem * vec3(sin(inc) * cos(az), cos(inc) * 0.7, sin(inc) * sin(az));
+    // a nuvem gira devagar e cada grão flutua no seu ritmo, como poeira no ar
+    float gn = uTempo * 0.05;
+    inicio.xz = mat2(cos(gn), -sin(gn), sin(gn), cos(gn)) * inicio.xz;
+    inicio += vec3(0.0, 0.55, 0.0) + 0.16 * vec3(
+      sin(uTempo * 0.37 + aAleat.x * 31.0),
+      sin(uTempo * 0.29 + aAleat.y * 17.0) * 0.7,
+      cos(uTempo * 0.33 + aAleat.z * 23.0));
+    // o mouse abre caminho na poeira: empurra para longe da linha de visão do cursor
+    vec3 dm = inicio - uRaioOrig;
+    vec3 perp = dm - uRaioDir * dot(dm, uRaioDir);
+    float dist = length(perp);
+    inicio += perp / max(dist, 1e-4) * 0.45 * exp(-dist * dist / 0.12) * uEmpurra;
     vec3 pos = mix(inicio, alvo, e);
     // um leve redemoinho no caminho, que some ao chegar
     float giroChegada = (1.0 - e) * 1.4;
@@ -395,7 +442,7 @@ const VERTICE = /* glsl */ `
 
     if (farol) cor = vec3(1.0, 0.72, 0.3);
     vCor = cor;
-    float surge = smoothstep(0.0, 0.04, uForma) * (0.9 + 0.1 * e) * (1.0 + (1.0 - e) * 0.5);
+    float surge = uPoeira * mix(0.75, 1.0, e);
     float brilhoFarol = mix(uPicos * 0.55, 0.75, et);
     vAlfa = surge * mix(1.0, fimFio, et) * (1.0 - es) * (farol ? brilhoFarol : 1.0);
     // As linhas só se acendem quando os pontos já pousaram: em voo, elas cruzariam a tela
