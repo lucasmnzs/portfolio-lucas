@@ -6,7 +6,8 @@
 //      com ícones) ligadas a ela por feixes de fios por onde os dados correm
 //
 // Roteiro, guiado pela rolagem enquanto a cena fica presa na tela:
-//   chegada        cada linha de pontos cai do alto, uma depois da outra, e pousa no plano
+//   chegada        os pontos vêm espalhados numa nuvem e se juntam no plano; as linhas
+//                  acendem quando eles pousam
 //   picos          o plano se distorce e as normais sobem; o topo acende em âmbar
 //   transformação  as mesmas linhas se soltam do plano: umas viram anéis do núcleo,
 //                  outras viram os fios que saem das fontes e entram nele
@@ -178,9 +179,10 @@ export function iniciarSuperficie3D({ reduzido = false } = {}) {
       const r = secao.getBoundingClientRect();
       const entrada = (vh - r.top) / vh;
       const trecho = -r.top / Math.max(r.height - vh, 1);
-      u.uForma.value = suave(0.12, 0.95, entrada);
+      // Os pontos se juntam enquanto o quadro entra na tela e terminam logo depois que ele prende
+      u.uForma.value = suave(0.35, 1.0, entrada) * 0.8 + suave(0.0, 0.1, trecho) * 0.2;
       // Os picos sobem enquanto as linhas ainda pousam: o plano não fica parado e liso
-      u.uPicos.value = suave(0.4, 1.0, entrada);
+      u.uPicos.value = suave(0.6, 1.0, entrada) * 0.6 + suave(0.0, 0.1, trecho) * 0.4;
       // A transformação ocupa metade do trecho preso (o dobro de antes)
       u.uTransforma.value = suave(0.2, 0.72, trecho);
       u.uDiluir.value = suave(0.78, 0.98, trecho);
@@ -300,6 +302,7 @@ const VERTICE = /* glsl */ `
   attribute vec4 aForma;          // forma 2: modo (0 anel, 1 fio, 2 farol), a, b, fonte
   varying vec3 vCor;
   varying float vAlfa;
+  varying float vLinha;
 
   float normal2(vec2 p, vec2 m, vec2 s) { vec2 d = (p - m) / s; return exp(-0.5 * dot(d, d)); }
 
@@ -365,11 +368,19 @@ const VERTICE = /* glsl */ `
     alvo.y += sin(et * 3.14159) * (0.3 + aAleat.y * 0.4);
     vec3 cor = mix(corSup, corNuc, et);
 
-    // Chegada: cada linha cai do alto, as do fundo primeiro, e pousa desacelerando
-    float t = clamp((uForma * 1.6 - aAleat.x * 0.6) / 1.0, 0.0, 1.0);
+    // Chegada: cada ponto parte de um lugar ao acaso numa nuvem larga em volta da cena,
+    // num instante próprio, e voa até o seu lugar na superfície, desacelerando ao pousar.
+    // Os pontos se juntam aos poucos e a forma vai aparecendo do meio da nuvem.
+    float r3 = fract(aAleat.y * 7.31), r4 = fract(aAleat.z * 5.17 + aAleat.y * 3.3);
+    float t = clamp((uForma * 1.55 - r4 * 0.55) / 1.0, 0.0, 1.0);
     float e = 1.0 - pow(1.0 - t, 3.0);
-    vec3 inicio = vec3(g.x * uEscalaSup, 3.2 + (g.x + 2.1) * 0.32 + aAleat.y * 0.18, g.y * uEscalaSup);
+    float az = aAleat.y * 6.2831, inc = acos(2.0 * aAleat.z - 1.0);
+    float raioNuvem = 0.9 + r3 * 1.7;
+    vec3 inicio = vec3(0.0, 0.55, 0.0) + raioNuvem * vec3(sin(inc) * cos(az), cos(inc) * 0.7, sin(inc) * sin(az));
     vec3 pos = mix(inicio, alvo, e);
+    // um leve redemoinho no caminho, que some ao chegar
+    float giroChegada = (1.0 - e) * 1.4;
+    pos.xz = mat2(cos(giroChegada), -sin(giroChegada), sin(giroChegada), cos(giroChegada)) * pos.xz;
 
     // Saída: o caminho de volta, linha por linha e na mesma ordem: sobem e somem
     float ts = clamp((uDiluir * 1.6 - aAleat.x * 0.6) / 1.0, 0.0, 1.0);
@@ -380,13 +391,15 @@ const VERTICE = /* glsl */ `
     vec4 mv = modelViewMatrix * vec4(pos, 1.0);
     gl_Position = projectionMatrix * mv;
     float tamFarol = mix(46.0, 120.0, et);
-    gl_PointSize = (farol ? tamFarol : uTamanho * (0.65 + aAleat.z * 0.7)) * uPixel * (5.5 / -mv.z);
+    gl_PointSize = (farol ? tamFarol : uTamanho * (0.65 + aAleat.z * 0.7) * (1.0 + (1.0 - e) * 0.7)) * uPixel * (5.5 / -mv.z);
 
     if (farol) cor = vec3(1.0, 0.72, 0.3);
     vCor = cor;
-    float surge = smoothstep(0.0, 0.04, uForma) * (0.35 + 0.65 * e);
+    float surge = smoothstep(0.0, 0.04, uForma) * (0.9 + 0.1 * e) * (1.0 + (1.0 - e) * 0.5);
     float brilhoFarol = mix(uPicos * 0.55, 0.75, et);
     vAlfa = surge * mix(1.0, fimFio, et) * (1.0 - es) * (farol ? brilhoFarol : 1.0);
+    // As linhas só se acendem quando os pontos já pousaram: em voo, elas cruzariam a tela
+    vLinha = smoothstep(0.8, 1.0, e) * smoothstep(0.75, 1.0, uForma);
   }
 `;
 
@@ -394,8 +407,9 @@ const FRAGMENTO = /* glsl */ `
   uniform float uEhLinha;
   varying vec3 vCor;
   varying float vAlfa;
+  varying float vLinha;
   void main() {
-    if (uEhLinha > 0.5) { gl_FragColor = vec4(vCor, vAlfa * 0.42); return; }
+    if (uEhLinha > 0.5) { gl_FragColor = vec4(vCor, vAlfa * vLinha * 0.42); return; }
     float d = length(gl_PointCoord - 0.5);
     float a = smoothstep(0.5, 0.05, d);
     a *= a;
