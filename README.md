@@ -33,7 +33,8 @@ public/                            o site: só esta pasta vai para o ar
     perfil/lucas-menezes.jpg       foto da seção "Sobre"
     projetos/energia/              capturas do painel de energia, com os dados cobertos
     projetos/ceara/                capturas do painel do Ceará, com os dados cobertos
-  docs/curriculo-lucas-menezes.pdf currículo para download
+  docs/curriculo-lucas-menezes.pdf currículo para download (página em português)
+  docs/resume-lucas-menezes.pdf    currículo em inglês (página em inglês)
 tests/
   test_site.py                     confere caminhos, âncoras, ids, galerias, segurança e publicação
 .claude/skills/                    skills do Claude usadas no projeto (fora do site publicado)
@@ -143,5 +144,6 @@ seletor PT/EN discreto na barra do topo. São duas páginas estáticas com a mes
 avisam se uma página tiver um id, link, galeria ou campo de formulário que a outra não tem.
 
 As legendas das galerias em inglês ficam em `assets/js/galerias.js`, nos campos que
-terminam em `En` (`tituloEn`, `notaEn`, `capEn`). O PDF do currículo é um só, em português;
-a página em inglês avisa isso.
+terminam em `En` (`tituloEn`, `notaEn`, `capEn`). O currículo tem um PDF por idioma: a página em
+português baixa `curriculo-lucas-menezes.pdf` e a em inglês, `resume-lucas-menezes.pdf`.
+Ao atualizar o currículo, troque os dois. Um teste confere que cada página aponta para o seu.

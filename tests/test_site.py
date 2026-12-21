@@ -13,6 +13,8 @@ SITE = RAIZ / "public"          # a pasta que vai para o ar (netlify.toml: publi
 INDEX = SITE / "index.html"
 EN = SITE / "en.html"           # a mesma página, em inglês
 PAGINAS = (INDEX, EN)
+CV_PT = "assets/docs/curriculo-lucas-menezes.pdf"
+CV_EN = "assets/docs/resume-lucas-menezes.pdf"
 
 
 class _Coletor(HTMLParser):
@@ -83,9 +85,18 @@ class TestIdiomas(unittest.TestCase):
         # Mesmos ids e mesmos links: quem atualizar uma página e esquecer a outra é avisado
         pt, en = _coletar(INDEX), _coletar(EN)
         self.assertEqual(pt.ids, en.ids)
-        self.assertEqual([v for _, _, v in pt.refs if not v.startswith("https://wa.me/")],
-                         [v for _, _, v in en.refs if not v.startswith("https://wa.me/")])
+        # O currículo é o único link que muda de propósito: cada página baixa o PDF no seu idioma
+        def comparaveis(c):
+            return [CV_PT if v == CV_EN else v for _, _, v in c.refs if not v.startswith("https://wa.me/")]
+        self.assertEqual(comparaveis(pt), comparaveis(en))
         self.assertEqual(pt.galerias_usadas, en.galerias_usadas)
+
+    def test_cada_pagina_baixa_o_curriculo_no_seu_idioma(self):
+        for pagina, certo, errado in ((INDEX, CV_PT, CV_EN), (EN, CV_EN, CV_PT)):
+            with self.subTest(pagina=pagina.name):
+                refs = [v for _, _, v in _coletar(pagina).refs]
+                self.assertIn(certo, refs)
+                self.assertNotIn(errado, refs)
 
     def test_idioma_declarado_e_seletor(self):
         for pagina, lang, atual in ((INDEX, "pt-BR", "./"), (EN, "en", "en.html")):
