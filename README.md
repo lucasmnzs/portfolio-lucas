@@ -147,3 +147,13 @@ As legendas das galerias em inglês ficam em `assets/js/galerias.js`, nos campos
 terminam em `En` (`tituloEn`, `notaEn`, `capEn`). O currículo tem um PDF por idioma: a página em
 português baixa `curriculo-lucas-menezes.pdf` e a em inglês, `resume-lucas-menezes.pdf`.
 Ao atualizar o currículo, troque os dois. Um teste confere que cada página aponta para o seu.
+
+## Ícones e imagem de compartilhamento
+
+- `public/favicon.svg` é a fonte: um Σ âmbar sobre a tinta azul. Dele saem `favicon.ico`
+  (16, 32 e 48 px), `favicon-16.png`, `favicon-32.png`, `apple-touch-icon.png` (180 px) e
+  `icon-192.png`/`icon-512.png` (do `site.webmanifest`).
+- `public/assets/img/og/og-image.jpg` e `og-image-en.jpg` (1200x630) são as prévias de
+  quando o link é compartilhado (WhatsApp, LinkedIn, X). As tags `og:image` precisam do
+  endereço completo do site.
+

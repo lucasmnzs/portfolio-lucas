@@ -11,7 +11,10 @@ const reduzido = matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* ---------- rolagem suave ---------- */
 let lenis = null;
 if (!reduzido && window.Lenis) {
-  lenis = new window.Lenis({ autoRaf: true, lerp: 0.085, wheelMultiplier: 0.9 });
+  // Inércia: cada giro da roda soma ao destino, e a página corre atrás dele perdendo
+  // velocidade aos poucos (lerp baixo = mais peso e um deslize mais longo depois que a
+  // roda para). No toque, fica a rolagem nativa do aparelho, que já tem inércia própria.
+  lenis = new window.Lenis({ autoRaf: true, lerp: 0.055, wheelMultiplier: 1.05, smoothWheel: true });
 
   // Âncoras internas também deslizam, descontando a barra do topo
   document.addEventListener("click", (e) => {
@@ -83,6 +86,7 @@ const BLOCOS = [
   ".portrait", ".about-grid p",
   ".tl-item", ".cv-box", ".edu",
   ".ct-grid form > label", ".ct-grid form > button", ".direct a", ".local",
+  ".rodape-cta > *", ".rodape-gigante",
 ].join(",");
 
 if (!reduzido) {
@@ -144,10 +148,26 @@ function contar(tabela) {
 }
 
 /* ---------- barra do topo ---------- */
-// Encolhe depois do herói e grifa em âmbar a seção em que a pessoa está.
+// Escurece depois do herói, some ao descer e volta ao subir (sempre visível no topo),
+// e grifa em âmbar a seção em que a pessoa está. Com o menu do celular aberto ou o foco
+// do teclado dentro dela, a barra não some.
 const barra = document.querySelector(".topbar");
-const rolou = () => barra.classList.toggle("rolou", scrollY > 40);
+let ultimoY = scrollY, rolandoAte = 0;
+const rolou = () => {
+  const y = scrollY, delta = y - ultimoY;
+  barra.classList.toggle("rolou", y > 40);
+  const presa = barra.classList.contains("menu-aberto") || !!barra.querySelector(":focus-visible");
+  if (y < 90 || presa || delta < -4) barra.classList.remove("escondida");
+  else if (delta > 6) barra.classList.add("escondida");
+  if (Math.abs(delta) > 4 || y < 90) ultimoY = y;
+
+  // Barra de rolagem do computador: acende enquanto a página corre e apaga parada
+  raiz.classList.add("rolando");
+  clearTimeout(rolandoAte);
+  rolandoAte = setTimeout(() => raiz.classList.remove("rolando"), 900);
+};
 addEventListener("scroll", rolou, { passive: true });
+barra.addEventListener("focusin", () => { if (barra.querySelector(":focus-visible")) barra.classList.remove("escondida"); });
 rolou();
 
 const links = new Map([...document.querySelectorAll(".navlinks a[href^='#']")]

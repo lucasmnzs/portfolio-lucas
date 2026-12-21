@@ -46,6 +46,23 @@
 }
 
 *{box-sizing:border-box;}
+
+/* Barra de rolagem do computador: fina, nas cores da marca; quase some parada e acende
+   em âmbar enquanto a página corre (classe "rolando", movimento.js). No celular e em
+   telas de toque fica a barra nativa do aparelho. */
+@media (hover:hover) and (pointer:fine){
+  html{scrollbar-width:thin;scrollbar-color:rgba(46,90,134,.28) transparent;transition:scrollbar-color .5s ease;}
+  html.rolando{scrollbar-color:rgba(232,169,58,.85) transparent;transition-duration:.15s;}
+  html:hover{scrollbar-color:rgba(46,90,134,.5) transparent;}
+  html.rolando:hover{scrollbar-color:rgba(232,169,58,.85) transparent;}
+  /* Safari ainda não lê scrollbar-color */
+  @supports not (scrollbar-color:red blue){
+    ::-webkit-scrollbar{width:8px;height:8px;}
+    ::-webkit-scrollbar-track{background:transparent;}
+    ::-webkit-scrollbar-thumb{background:rgba(46,90,134,.35);border-radius:8px;border:2px solid transparent;background-clip:padding-box;}
+    .rolando ::-webkit-scrollbar-thumb,html.rolando::-webkit-scrollbar-thumb{background-color:rgba(232,169,58,.85);}
+  }
+}
 html{scroll-behavior:smooth;}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto;}
@@ -77,13 +94,19 @@ a{color:inherit;}
   font-family:var(--sans);font-weight:700;font-size:.95rem;
   text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;
   padding:.85rem 1.5rem;border-radius:2px;border:1.5px solid transparent;cursor:pointer;
-  transition:background .18s ease,color .18s ease,border-color .18s ease;
+  /* hover vivo: sobe um pouco, ganha sombra na cor do botão; ao clicar, assenta */
+  transition:background .25s ease,color .25s ease,border-color .25s ease,
+             transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s ease;
 }
+.btn:hover{transform:translateY(-2px);}
+.btn:active{transform:translateY(0) scale(.98);transition-duration:.08s;}
+.btn:focus-visible{outline:2.5px solid var(--marcador);outline-offset:3px;box-shadow:0 0 0 6px rgba(232,169,58,.18);}
 .btn-principal{background:var(--marcador);color:var(--tinta-funda);}
-.btn-principal:hover{background:var(--marcador-claro);}
+.btn-principal:hover{background:var(--marcador-claro);box-shadow:0 10px 26px -8px rgba(232,169,58,.6);}
 .btn-contorno{border-color:#4A6680;color:var(--papel-claro);}
-.btn-contorno:hover{border-color:var(--azul-claro);color:var(--azul-claro);}
+.btn-contorno:hover{border-color:var(--azul-claro);color:var(--azul-claro);background:rgba(143,179,212,.08);box-shadow:0 10px 26px -10px rgba(143,179,212,.45);}
 .btn-tinta{background:var(--tinta);color:var(--papel-claro);}
-.btn-tinta:hover{background:var(--azul);}
+.btn-tinta:hover{background:var(--azul);box-shadow:0 10px 26px -10px rgba(20,39,60,.55);}
+@media (prefers-reduced-motion:reduce){ .btn:hover,.btn:active{transform:none;} }
 
 .oculto{position:absolute;left:-9999px;}

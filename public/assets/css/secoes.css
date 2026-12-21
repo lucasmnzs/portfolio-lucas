@@ -5,10 +5,14 @@
 /* ---------- barra do topo ---------- */
 .topbar{
   position:sticky;top:0;z-index:50;
+  /* some ao descer, volta ao subir (movimento.js). "top" em vez de transform: transform
+     viraria referência para o painel fixo do menu do celular e o quebraria */
+  transition:top .45s cubic-bezier(.16,1,.3,1),background .3s ease;
   background:rgba(20,39,60,.95);
   backdrop-filter:saturate(1.4) blur(10px);
   border-bottom:1px solid var(--linha-escura);
 }
+.topbar.escondida{top:-62px;}
 .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:60px;}
 .marca{font-family:var(--sans);font-weight:800;font-size:1rem;color:#fff;text-decoration:none;letter-spacing:-0.02em;}
 .navlinks{display:flex;gap:1.6rem;align-items:center;}
@@ -280,7 +284,7 @@ section[id]{scroll-margin-top:76px;}
 #projetos .par dt{color:var(--apagado-escuro);}
 #projetos .par dd{color:#D5E0E8;}
 #projetos .par .out{color:#fff;background:rgba(232,169,58,.13);}
-#projetos .repo{color:var(--azul-claro);border-bottom-color:rgba(143,179,212,.35);}
+#projetos .repo{color:var(--azul-claro);border-bottom-color:rgba(143,179,212,.35);transition:color .25s ease,border-color .25s ease;}
 #projetos .repo:hover{border-bottom-color:var(--azul-claro);}
 #projetos .repo-note{color:var(--apagado-escuro);}
 #projetos :focus-visible{outline-color:var(--marcador);}
@@ -320,10 +324,13 @@ section[id]{scroll-margin-top:76px;}
 .proj-meta{padding-bottom:1.5rem;}
 .proj-fold{
   display:grid;grid-template-rows:0fr;visibility:hidden;
-  transition:grid-template-rows .32s cubic-bezier(.22,.8,.3,1),visibility .32s;
+  transition:grid-template-rows .45s cubic-bezier(.16,1,.3,1),visibility .45s;
 }
 .proj-item.is-open .proj-fold{grid-template-rows:1fr;visibility:visible;}
-.proj-inner{overflow:hidden;min-height:0;}
+/* o conteúdo aparece enquanto a dobra abre, em vez de ser revelado por um corte seco */
+.proj-inner{overflow:hidden;min-height:0;opacity:0;transform:translateY(-6px);
+  transition:opacity .3s ease,transform .45s cubic-bezier(.16,1,.3,1);}
+.proj-item.is-open .proj-inner{opacity:1;transform:none;transition-delay:.06s;}
 .proj-inner .par{padding-bottom:1.9rem;max-width:920px;}
 @media(max-width:860px){
   .proj-toggle{gap:1rem;}
@@ -437,13 +444,41 @@ form textarea{resize:vertical;min-height:120px;}
 .local{font-family:var(--sans);font-size:.88rem;color:var(--apagado-escuro);margin-top:1.3rem;max-width:34ch;}
 
 /* ---------- rodapé ---------- */
-footer{background:var(--tinta-funda);color:var(--apagado-escuro);padding-block:2.2rem;font-family:var(--sans);font-size:.85rem;}
-footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;justify-content:space-between;align-items:center;}
-footer a{color:var(--apagado-escuro);text-decoration:none;}
-footer a:hover{color:var(--azul-claro);}
-/* Assinatura em negrito e itálico; "voltar ao topo" com seta, que sobe um pouco no hover */
-footer .assinatura{font-weight:600;font-style:italic;color:var(--papel-claro);}
-footer .topo{display:inline-flex;align-items:center;gap:.45rem;font-weight:800;color:#fff;}
-footer .topo:hover{color:var(--marcador);}
-.topo-seta{width:1.05em;height:1.05em;transition:transform .2s ease;}
-footer .topo:hover .topo-seta{transform:translateY(-3px);}
+/* ---------- rodapé ---------- */
+/* Fundo próprio, mais fundo que o contato, com um brilho âmbar subindo da base.
+   Em cima, a chamada; no meio, o nome gigante (marca d'água); embaixo, assinatura e topo. */
+.rodape{
+  position:relative;overflow:hidden;color:var(--apagado-escuro);font-family:var(--sans);font-size:.85rem;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 100%, rgba(232,169,58,.13), transparent 70%),
+    radial-gradient(ellipse 45% 40% at 85% 10%, rgba(46,90,134,.22), transparent 70%),
+    #07101A;
+  border-top:1px solid rgba(143,179,212,.12);
+  padding-top:clamp(4rem,9vw,7rem);
+}
+.rodape-cta{display:grid;grid-template-columns:1fr auto;align-items:end;gap:1.5rem 3rem;}
+.rodape-kicker{grid-column:1/-1;margin:0;font-weight:700;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--marcador);}
+.rodape-chamada{margin:0;font-weight:800;letter-spacing:-0.03em;line-height:1.05;color:#fff;font-size:var(--t-4);max-width:none;}
+.rodape-acoes{display:flex;flex-wrap:wrap;gap:.75rem;}
+.rodape-gigante{
+  margin:clamp(2.5rem,6vw,4.5rem) 0 0;max-width:none;text-align:center;white-space:nowrap;
+  font-weight:800;letter-spacing:-0.055em;line-height:.78;
+  font-size:clamp(3rem,12.6vw,11.5rem);
+  background:linear-gradient(180deg,rgba(201,216,232,.32) 0%,rgba(143,179,212,.1) 55%,rgba(232,169,58,.06) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  user-select:none;pointer-events:none;
+}
+.rodape-base{
+  display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;justify-content:space-between;align-items:center;
+  border-top:1px solid rgba(143,179,212,.12);padding-block:1.6rem 2rem;
+}
+.rodape a{text-decoration:none;}
+.rodape .assinatura{font-weight:600;font-style:italic;color:var(--papel-claro);}
+.rodape .topo{display:inline-flex;align-items:center;gap:.45rem;font-weight:800;color:#fff;transition:color .25s ease;}
+.rodape .topo:hover{color:var(--marcador);}
+.topo-seta{width:1.05em;height:1.05em;transition:transform .25s cubic-bezier(.16,1,.3,1);}
+.rodape .topo:hover .topo-seta{transform:translateY(-3px);}
+@media(max-width:760px){
+  .rodape-cta{grid-template-columns:1fr;}
+  .rodape-acoes .btn{flex:1 1 auto;justify-content:center;}
+}
