@@ -212,7 +212,7 @@ class TestPublicacao(unittest.TestCase):
             self.assertEqual(tomllib.load(f)["build"]["publish"], "public")
 
     def test_pasta_public_so_tem_arquivos_do_site(self):
-        permitidos = {".html", ".css", ".js", ".woff2", ".png", ".jpg", ".webp", ".svg", ".pdf", ".ico", ".txt"}
+        permitidos = {".html", ".css", ".js", ".woff2", ".png", ".jpg", ".webp", ".svg", ".pdf", ".ico", ".txt", ".webmanifest"}
         intrusos = [str(p.relative_to(SITE)) for p in SITE.rglob("*")
                     if p.is_file() and (p.suffix.lower() not in permitidos
                                         or any(parte.startswith(".") for parte in p.relative_to(SITE).parts))]

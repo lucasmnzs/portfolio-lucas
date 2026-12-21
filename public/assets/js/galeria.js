@@ -34,7 +34,13 @@
 
   function pintar(){
     var it = atual.itens[i];
-    img.src = (atual.pasta || "") + it.src;
+    // troca suave: a imagem esmaece, a nova carrega e reaparece (sem salto seco)
+    var nova = (atual.pasta || "") + it.src;
+    if (img.getAttribute("src") && img.getAttribute("src") !== nova) {
+      img.classList.add("trocando");
+      img.onload = img.onerror = function(){ img.classList.remove("trocando"); };
+    }
+    img.src = nova;
     img.alt = txt(it, "cap");
     cap.textContent = txt(it, "cap");
     semZoom();
