@@ -41,6 +41,18 @@ html.lenis,html.lenis body{height:auto;}
 .mov .hero-dados .resumo{clip-path:inset(0 100% 0 0);}
 .mov .hero-dados.visto .resumo{clip-path:inset(0 0 0 0);transition:clip-path 1.4s cubic-bezier(.65,0,.25,1) var(--d,0s);}
 
+/* ---------- Figura 1: as barras crescem do início de cada cargo ---------- */
+.mov .fig .fig-barra{transform:scaleX(0);}
+.mov .fig.visto .fig-barra{transform:none;transition:transform 1s var(--saida) .15s;}
+.mov .fig.visto .fig-linha:nth-child(2) .fig-barra{transition-delay:.25s;}
+.mov .fig.visto .fig-linha:nth-child(3) .fig-barra{transition-delay:.45s;}
+.mov .fig.visto .fig-linha:nth-child(4) .fig-barra{transition-delay:.6s;}
+.mov .fig.visto .fig-linha:nth-child(5) .fig-barra{transition-delay:.8s;}
+
+/* ---------- marca-texto: grifa quando o parágrafo entra ---------- */
+.mov .marca-texto{background-size:0 42%;}
+.mov .visto .marca-texto{background-size:100% 42%;transition:background-size 1s cubic-bezier(.65,0,.25,1) .5s;}
+
 /* ---------- barra do topo ---------- */
 /* No topo ela se funde ao herói; depois de rolar, ganha um fundo mais fundo */
 .topbar{transition:background-color .4s ease,border-color .4s ease;}

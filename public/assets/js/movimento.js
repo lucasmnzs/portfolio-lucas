@@ -84,7 +84,7 @@ const BLOCOS = [
   ".ferramentas dl > div",
   ".sec-head p", ".svc > div", ".proj-item",
   ".portrait", ".about-grid p",
-  ".tl-item", ".cv-box", ".edu",
+  ".fig", ".tl-item", ".cv-box", ".edu",
   ".ct-grid form > label", ".ct-grid form > button", ".direct a", ".local",
   ".rodape-cta > *", ".rodape-gigante",
 ].join(",");
