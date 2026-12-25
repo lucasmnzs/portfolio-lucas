@@ -37,7 +37,7 @@
   --t-1:1.0625rem;
   --t-2:1.33rem;
   --t-3:clamp(1.6rem,3vw,2.07rem);
-  --t-4:clamp(2rem,4.4vw,2.9rem);
+  --t-4:clamp(2.1rem,4.6vw,3.5rem);
   --t-5:clamp(2.6rem,6.4vw,4.5rem);
 
   --measure:64ch;
@@ -85,6 +85,12 @@ body{
 h1,h2,h3,h4{font-family:var(--sans);margin:0;line-height:1.1;letter-spacing:-0.02em;font-weight:800;font-variant-numeric:lining-nums;}
 p{margin:0 0 1.1em;max-width:var(--measure);}
 a{color:inherit;}
+h1,h2,h3{text-wrap:balance;}
+p,li,dd{text-wrap:pretty;}
+
+/* Texto selecionado e cursor de digitação também usam o marcador */
+::selection{background:var(--marcador);color:var(--tinta-funda);}
+input,textarea{caret-color:var(--marcador);}
 
 :focus-visible{outline:2.5px solid var(--azul);outline-offset:3px;border-radius:2px;}
 .escuro :focus-visible{outline-color:var(--marcador);}

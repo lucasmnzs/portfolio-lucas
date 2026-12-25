@@ -84,7 +84,7 @@ const BLOCOS = [
   ".ferramentas dl > div",
   ".sec-head p", ".svc > div", ".proj-item",
   ".portrait", ".about-grid p",
-  ".tl-item", ".cv-box", ".edu",
+  ".fig", ".tl-item", ".cv-box", ".edu",
   ".ct-grid form > label", ".ct-grid form > button", ".direct a", ".local",
   ".rodape-cta > *", ".rodape-gigante",
 ].join(",");
@@ -115,7 +115,7 @@ if (!reduzido) {
     novos.sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top
                       || a.getBoundingClientRect().left - b.getBoundingClientRect().left);
     novos.forEach((el, i) => {
-      if (!("rvHeroi" in el.dataset)) el.style.setProperty("--d", Math.min(i * 0.09, 0.6) + "s");
+      if (!("rvHeroi" in el.dataset)) el.style.setProperty("--d", Math.min(i * 0.05, 0.25) + "s");
       el.classList.add("visto");
       obs.unobserve(el);
       if (el.classList.contains("hero-dados")) contar(el);
