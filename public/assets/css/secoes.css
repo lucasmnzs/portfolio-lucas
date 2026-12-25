@@ -358,11 +358,8 @@ section[id]{scroll-margin-top:76px;}
   font-family:var(--sans);font-size:1.0625rem;font-weight:600;line-height:1.4;
   color:var(--marcador-claro);margin:0 0 1rem;max-width:46ch;text-wrap:pretty;
 }
-/* O número é a manchete do projeto: linha própria, no tamanho dos números da Tabela 1 ou maior */
-.proj-ganho strong{
-  display:block;white-space:nowrap;font-weight:800;font-size:clamp(2.3rem,4.6vw,3.4rem);
-  line-height:1.05;letter-spacing:-0.04em;color:var(--marcador);margin-block:.1rem .3rem;font-variant-numeric:lining-nums;
-}
+/* O número segue o mesmo padrão do resto da frase; só não quebra no meio */
+.proj-ganho strong{font-weight:inherit;white-space:nowrap;}
 .proj-tags{display:flex;flex-wrap:wrap;gap:.4rem;}
 .proj-tags span{
   font-family:var(--sans);font-size:.75rem;font-weight:600;color:var(--azul);
