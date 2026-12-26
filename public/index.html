@@ -181,6 +181,34 @@
 
       <article class="proj-item">
         <h3 class="proj-h">
+          <button class="proj-toggle" type="button" aria-expanded="false" aria-controls="pj8">
+            <span class="proj-tt"><span class="grifavel">Leitor de editais de licitação com citação da página</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="proj-meta">
+          <p class="proj-ganho"><strong>39 de 49</strong> respostas completas em prova preliminar, com a página citada</p>
+          <div class="proj-tags"><span>IA generativa</span><span>RAG</span><span>Python</span><span>Streamlit</span></div>
+          <a class="repo" href="https://github.com/lucasmnzs/RAG-leitor-de-editais" target="_blank" rel="noopener">Ver código no GitHub</a>
+          <a class="repo" href="https://rag-project-edital-reader.streamlit.app/" target="_blank" rel="noopener">Testar o app no ar</a>
+          <p class="repo-note">O app roda em servidor gratuito e hiberna: se ele estiver dormindo, é só clicar para acordar e esperar um pouco.</p>
+        </div>
+        <div class="proj-fold" id="pj8">
+          <div class="proj-inner">
+            <dl class="par">
+          <dt>Problema</dt>
+          <dd>Um edital de licitação tem dezenas de páginas, e a regra que elimina uma empresa pode estar em qualquer uma delas. Uma IA que responde de memória pode inventar, e nesse caso resposta sem fonte não serve.</dd>
+          <dt>Abordagem</dt>
+          <dd>RAG sobre seis editais públicos: o programa busca os trechos que tratam da pergunta e só então a IA responde, com base neles. Valor e datas saem direto de uma tabela, sem IA. O código recorta a frase original do edital, confere os números da resposta e avisa quando o portal e o PDF divergem. A prova, com 100 perguntas e gabarito, foi escrita antes da busca.</dd>
+          <dt>Resultado</dt>
+          <dd class="out">App no ar com custo zero. Nas perguntas de ajuste, 39 de 49 respostas saíram certas e completas, contra 28 com um modelo menor que roda no computador. É uma medida preliminar: o teste final, com 40 perguntas sobre editais que o programa nunca viu, ainda não rodou.</dd>
+        </dl>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj-item">
+        <h3 class="proj-h">
           <button class="proj-toggle" type="button" aria-expanded="false" aria-controls="pj1">
             <span class="proj-tt"><span class="grifavel">Previsão de reinternação hospitalar em 30 dias</span></span>
             <span class="chev" aria-hidden="true"></span>

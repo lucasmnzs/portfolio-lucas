@@ -181,6 +181,34 @@
 
       <article class="proj-item">
         <h3 class="proj-h">
+          <button class="proj-toggle" type="button" aria-expanded="false" aria-controls="pj8">
+            <span class="proj-tt"><span class="grifavel">Public tender reader that cites the page</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="proj-meta">
+          <p class="proj-ganho"><strong>39 of 49</strong> complete answers on a preliminary test, with the page cited</p>
+          <div class="proj-tags"><span>Generative AI</span><span>RAG</span><span>Python</span><span>Streamlit</span></div>
+          <a class="repo" href="https://github.com/lucasmnzs/RAG-leitor-de-editais" target="_blank" rel="noopener">See code on GitHub</a>
+          <a class="repo" href="https://rag-project-edital-reader.streamlit.app/" target="_blank" rel="noopener">Try the live app</a>
+          <p class="repo-note">The app runs on a free server that sleeps: if it is asleep, just click to wake it up and wait a moment. The app is in Portuguese.</p>
+        </div>
+        <div class="proj-fold" id="pj8">
+          <div class="proj-inner">
+            <dl class="par">
+          <dt>Problem</dt>
+          <dd>A public tender notice runs to dozens of pages, and the rule that disqualifies a company can be on any of them. An AI answering from memory can make things up, and here an answer without a source is useless.</dd>
+          <dt>Approach</dt>
+          <dd>RAG over six Brazilian public tenders: the program finds the passages that deal with the question, and only then does the AI answer, based on them. Amounts and dates come straight from a table, with no AI. The code extracts the original sentence from the tender, checks the numbers in the answer and warns when the government portal and the PDF disagree. The test, with 100 questions and an answer key, was written before the search.</dd>
+          <dt>Outcome</dt>
+          <dd class="out">Live app at zero cost. On the tuning questions, 39 of 49 answers were correct and complete, against 28 with a smaller model that runs on a local computer. This is a preliminary measure: the final test, with 40 questions on tenders the program has never seen, has not been run yet.</dd>
+        </dl>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj-item">
+        <h3 class="proj-h">
           <button class="proj-toggle" type="button" aria-expanded="false" aria-controls="pj1">
             <span class="proj-tt"><span class="grifavel">Predicting 30-day hospital readmission</span></span>
             <span class="chev" aria-hidden="true"></span>
