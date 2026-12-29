@@ -154,6 +154,6 @@ Ao atualizar o currículo, troque os dois. Um teste confere que cada página apo
   (16, 32 e 48 px), `favicon-16.png`, `favicon-32.png`, `apple-touch-icon.png` (180 px) e
   `icon-192.png`/`icon-512.png` (do `site.webmanifest`).
 - `public/assets/img/og/og-image.jpg` e `og-image-en.jpg` (1200x630) são as prévias de
-  quando o link é compartilhado (WhatsApp, LinkedIn, X). As tags `og:image` precisam do
-  endereço completo do site.
+  quando o link é compartilhado (WhatsApp, LinkedIn, X). As tags `og:image`, `og:url`
+  e `twitter:image` usam o endereço completo do site: se o domínio mudar, troque nas duas páginas.
 

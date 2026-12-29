@@ -110,6 +110,16 @@ class TestIdiomas(unittest.TestCase):
         campos = lambda p: re.findall(r'name="([^"]+)"', p.read_text(encoding="utf-8"))
         self.assertEqual(campos(INDEX), campos(EN))
 
+    def test_imagem_de_compartilhamento(self):
+        # WhatsApp e LinkedIn só mostram a prévia com endereço completo e arquivo existente
+        for pagina, arquivo in ((INDEX, "og-image.jpg"), (EN, "og-image-en.jpg")):
+            with self.subTest(pagina=pagina.name):
+                html = pagina.read_text(encoding="utf-8")
+                for tag in ('property="og:image"', 'name="twitter:image"'):
+                    url = re.search(rf'<meta {tag} content="([^"]+)"', html).group(1)
+                    self.assertRegex(url, rf"^https://[^/]+/assets/img/og/{re.escape(arquivo)}$")
+                self.assertTrue((SITE / "assets/img/og" / arquivo).is_file())
+
     def test_urls_do_css_existem(self):
         faltando = []
         for css in (SITE / "assets" / "css").glob("*.css"):
