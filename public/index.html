@@ -181,34 +181,6 @@
 
       <article class="proj-item">
         <h3 class="proj-h">
-          <button class="proj-toggle" type="button" aria-expanded="false" aria-controls="pj8">
-            <span class="proj-tt"><span class="grifavel">Leitor de editais de licitação com citação da página</span></span>
-            <span class="chev" aria-hidden="true"></span>
-          </button>
-        </h3>
-        <div class="proj-meta">
-          <p class="proj-ganho"><strong>39 de 49</strong> respostas completas em prova preliminar, com a página citada</p>
-          <div class="proj-tags"><span>IA generativa</span><span>RAG</span><span>Python</span><span>Streamlit</span></div>
-          <a class="repo" href="https://github.com/lucasmnzs/RAG-leitor-de-editais" target="_blank" rel="noopener">Ver código no GitHub</a>
-          <a class="repo" href="https://rag-project-edital-reader.streamlit.app/" target="_blank" rel="noopener">Testar o app no ar</a>
-          <p class="repo-note">O app roda em servidor gratuito e hiberna: se ele estiver dormindo, é só clicar para acordar e esperar um pouco.</p>
-        </div>
-        <div class="proj-fold" id="pj8">
-          <div class="proj-inner">
-            <dl class="par">
-          <dt>Problema</dt>
-          <dd>Um edital de licitação tem dezenas de páginas, e a regra que elimina uma empresa pode estar em qualquer uma delas. Uma IA que responde de memória pode inventar, e nesse caso resposta sem fonte não serve.</dd>
-          <dt>Abordagem</dt>
-          <dd>RAG sobre seis editais públicos: o programa busca os trechos que tratam da pergunta e só então a IA responde, com base neles. Valor e datas saem direto de uma tabela, sem IA. O código recorta a frase original do edital, confere os números da resposta e avisa quando o portal e o PDF divergem. A prova, com 100 perguntas e gabarito, foi escrita antes da busca.</dd>
-          <dt>Resultado</dt>
-          <dd class="out">App no ar com custo zero. Nas perguntas de ajuste, 39 de 49 respostas saíram certas e completas, contra 28 com um modelo menor que roda no computador. É uma medida preliminar: o teste final, com 40 perguntas sobre editais que o programa nunca viu, ainda não rodou.</dd>
-        </dl>
-          </div>
-        </div>
-      </article>
-
-      <article class="proj-item">
-        <h3 class="proj-h">
           <button class="proj-toggle" type="button" aria-expanded="false" aria-controls="pj1">
             <span class="proj-tt"><span class="grifavel">Previsão de reinternação hospitalar em 30 dias</span></span>
             <span class="chev" aria-hidden="true"></span>
@@ -230,6 +202,62 @@
           <dd>LightGBM sobre 99 mil internações da base Diabetes 130-US Hospitals, com validação cruzada agrupada por paciente para não vazar histórico entre treino e teste, otimização por Optuna e leitura de viés com SHAP. A variável raça saiu do modelo final: atributo sensível que não melhorava o desempenho. Empacotado em Docker e publicado como API.</dd>
           <dt>Resultado</dt>
           <dd class="out">Acompanhando 15,4% das altas, o modelo alcança 30,9% de quem reinternaria, com precisão de 22,9% — o dobro da taxa base. Resultado líquido de US$ 27 mil por mil altas, ROI de 39%, positivo em 25 dos 27 cenários de sensibilidade.</dd>
+        </dl>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj-item">
+        <h3 class="proj-h">
+          <button class="proj-toggle" type="button" aria-expanded="false" aria-controls="pj9">
+            <span class="proj-tt"><span class="grifavel">Equipe de agentes de IA para atender reclamações</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="proj-meta">
+          <p class="proj-ganho"><strong>85% de acerto</strong> em 135 casos novos, contra 41% de um agente só</p>
+          <div class="proj-tags"><span>Agentes de IA</span><span>LangGraph</span><span>LangChain</span><span>Python</span></div>
+          <a class="repo" href="https://github.com/lucasmnzs/Estruturacao-de-Agentes-LangChain-LangGraph" target="_blank" rel="noopener">Ver código no GitHub</a>
+          <a class="repo" href="https://estruturacao-de-agentes-langchain-langgraph.lucca-menezes.workers.dev/" target="_blank" rel="noopener">Jogar contra os agentes</a>
+          <p class="repo-note">O jogo abre no navegador e usa respostas gravadas da prova. O desafio de enganar a equipe roda ao vivo, com outro modelo, cujo acerto ainda não foi medido.</p>
+        </div>
+        <div class="proj-fold" id="pj9">
+          <div class="proj-inner">
+            <dl class="par">
+          <dt>Problema</dt>
+          <dd>Um agente de IA sozinho lê a reclamação, consulta o pedido, escolhe a regra e decide. Quando erra, a loja paga o que não devia ou o cliente perde o que era direito dele. A pergunta é se uma equipe de agentes decide melhor, e se o ganho compensa a demora.</dd>
+          <dt>Abordagem</dt>
+          <dd>Cinco agentes em LangGraph e LangChain atendem uma loja fictícia com 21 regras: dois distribuem e conferem o trabalho, três consultam o pedido, acham a regra e propõem a decisão. Um código confere cada proposta e devolve a que não segue as regras, e os casos difíceis vão para uma pessoa. Três versões resolveram os mesmos 135 casos, com o mesmo modelo rodando no computador.</dd>
+          <dt>Resultado</dt>
+          <dd class="out">Dividir o trabalho em etapas levou o acerto de 41% para 79%, uma diferença que não se explica por acaso (p &lt; 0,001). A equipe completa chegou a 85%, mas esse ganho extra ainda pode ser acaso e custa mais 8,7 segundos por caso. O supervisor não provou seu valor. São casos fictícios, e tudo rodou com custo zero.</dd>
+        </dl>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj-item">
+        <h3 class="proj-h">
+          <button class="proj-toggle" type="button" aria-expanded="false" aria-controls="pj8">
+            <span class="proj-tt"><span class="grifavel">Leitor de editais de licitação com citação da página</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="proj-meta">
+          <p class="proj-ganho"><strong>39 de 49</strong> respostas completas em prova preliminar, com a página citada</p>
+          <div class="proj-tags"><span>IA generativa</span><span>RAG</span><span>Python</span><span>Streamlit</span></div>
+          <a class="repo" href="https://github.com/lucasmnzs/RAG-leitor-de-editais" target="_blank" rel="noopener">Ver código no GitHub</a>
+          <a class="repo" href="https://rag-project-edital-reader.streamlit.app/" target="_blank" rel="noopener">Testar o app no ar</a>
+          <p class="repo-note">O app roda em servidor gratuito e hiberna: se ele estiver dormindo, é só clicar para acordar e esperar um pouco.</p>
+        </div>
+        <div class="proj-fold" id="pj8">
+          <div class="proj-inner">
+            <dl class="par">
+          <dt>Problema</dt>
+          <dd>Um edital de licitação tem dezenas de páginas, e a regra que elimina uma empresa pode estar em qualquer uma delas. Uma IA que responde de memória pode inventar, e nesse caso resposta sem fonte não serve.</dd>
+          <dt>Abordagem</dt>
+          <dd>RAG sobre seis editais públicos: o programa busca os trechos que tratam da pergunta e só então a IA responde, com base neles. Valor e datas saem direto de uma tabela, sem IA. O código recorta a frase original do edital, confere os números da resposta e avisa quando o portal e o PDF divergem. A prova, com 100 perguntas e gabarito, foi escrita antes da busca.</dd>
+          <dt>Resultado</dt>
+          <dd class="out">App no ar com custo zero. Nas perguntas de ajuste, 39 de 49 respostas saíram certas e completas, contra 28 com um modelo menor que roda no computador. É uma medida preliminar: o teste final, com 40 perguntas sobre editais que o programa nunca viu, ainda não rodou.</dd>
         </dl>
           </div>
         </div>
@@ -358,31 +386,6 @@
           <dd>Desenvolvi os painéis de ponta a ponta. Cada município recebe um score construído a partir de diversos protocolos de avaliação, aberto por dimensão, de modo que se enxerga não só a nota, mas de onde ela vem. Sobre essa base, o painel monta o cenário de desenvolvimento e o plano de ação de cada município, partindo do ponto em que ele está.</dd>
           <dt>Resultado</dt>
           <dd class="out">Gestores passaram a comparar municípios em bases iguais e a sair do diagnóstico para a rota: cada município com seu próprio caminho de melhoria, em vez de um ranking sem desdobramento.</dd>
-        </dl>
-          </div>
-        </div>
-      </article>
-
-      <article class="proj-item">
-        <h3 class="proj-h">
-          <button class="proj-toggle" type="button" aria-expanded="false" aria-controls="pj7">
-            <span class="proj-tt"><span class="grifavel">Acesso a dados analíticos por linguagem natural</span></span>
-            <span class="chev" aria-hidden="true"></span>
-          </button>
-        </h3>
-        <div class="proj-meta">
-          <p class="proj-ganho">Acesso à informação automatizado, com o time técnico livre para modelagem</p>
-          <div class="proj-tags"><span>IA generativa</span><span>LLM / MCP</span><span>Python</span></div>
-        </div>
-        <div class="proj-fold" id="pj7">
-          <div class="proj-inner">
-            <dl class="par">
-          <dt>Problema</dt>
-          <dd>Toda pergunta de negócio virava chamado para o time de dados. O gargalo não era o dado — era o caminho até ele.</dd>
-          <dt>Abordagem</dt>
-          <dd>Camada de IA generativa com abordagem MCP sobre a base analítica, permitindo que a área de negócio consulte em linguagem natural.</dd>
-          <dt>Resultado</dt>
-          <dd class="out">Acesso à informação analítica automatizado, liberando o time técnico para trabalho de modelagem.</dd>
         </dl>
           </div>
         </div>
