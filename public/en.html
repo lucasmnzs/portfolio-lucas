@@ -181,34 +181,6 @@
 
       <article class="proj-item">
         <h3 class="proj-h">
-          <button class="proj-toggle" type="button" aria-expanded="false" aria-controls="pj8">
-            <span class="proj-tt"><span class="grifavel">Public tender reader that cites the page</span></span>
-            <span class="chev" aria-hidden="true"></span>
-          </button>
-        </h3>
-        <div class="proj-meta">
-          <p class="proj-ganho"><strong>39 of 49</strong> complete answers on a preliminary test, with the page cited</p>
-          <div class="proj-tags"><span>Generative AI</span><span>RAG</span><span>Python</span><span>Streamlit</span></div>
-          <a class="repo" href="https://github.com/lucasmnzs/RAG-leitor-de-editais" target="_blank" rel="noopener">See code on GitHub</a>
-          <a class="repo" href="https://rag-project-edital-reader.streamlit.app/" target="_blank" rel="noopener">Try the live app</a>
-          <p class="repo-note">The app runs on a free server that sleeps: if it is asleep, just click to wake it up and wait a moment. The app is in Portuguese.</p>
-        </div>
-        <div class="proj-fold" id="pj8">
-          <div class="proj-inner">
-            <dl class="par">
-          <dt>Problem</dt>
-          <dd>A public tender notice runs to dozens of pages, and the rule that disqualifies a company can be on any of them. An AI answering from memory can make things up, and here an answer without a source is useless.</dd>
-          <dt>Approach</dt>
-          <dd>RAG over six Brazilian public tenders: the program finds the passages that deal with the question, and only then does the AI answer, based on them. Amounts and dates come straight from a table, with no AI. The code extracts the original sentence from the tender, checks the numbers in the answer and warns when the government portal and the PDF disagree. The test, with 100 questions and an answer key, was written before the search.</dd>
-          <dt>Outcome</dt>
-          <dd class="out">Live app at zero cost. On the tuning questions, 39 of 49 answers were correct and complete, against 28 with a smaller model that runs on a local computer. This is a preliminary measure: the final test, with 40 questions on tenders the program has never seen, has not been run yet.</dd>
-        </dl>
-          </div>
-        </div>
-      </article>
-
-      <article class="proj-item">
-        <h3 class="proj-h">
           <button class="proj-toggle" type="button" aria-expanded="false" aria-controls="pj1">
             <span class="proj-tt"><span class="grifavel">Predicting 30-day hospital readmission</span></span>
             <span class="chev" aria-hidden="true"></span>
@@ -230,6 +202,62 @@
           <dd>LightGBM on 99,000 admissions from the Diabetes 130-US Hospitals dataset, with patient-grouped cross-validation so history doesn't leak between training and test, Optuna tuning and bias review with SHAP. Race was dropped from the final model: a sensitive attribute that did not improve performance. Packaged with Docker and deployed as an API.</dd>
           <dt>Outcome</dt>
           <dd class="out">Following up on 15.4% of discharges, the model reaches 30.9% of those who would be readmitted, with 22.9% precision — twice the base rate. Net result of US$ 27,000 per thousand discharges, a 39% ROI, positive in 25 of 27 sensitivity scenarios.</dd>
+        </dl>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj-item">
+        <h3 class="proj-h">
+          <button class="proj-toggle" type="button" aria-expanded="false" aria-controls="pj9">
+            <span class="proj-tt"><span class="grifavel">A team of AI agents handling customer complaints</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="proj-meta">
+          <p class="proj-ganho"><strong>85% correct</strong> on 135 new cases, against 41% for a single agent</p>
+          <div class="proj-tags"><span>AI agents</span><span>LangGraph</span><span>LangChain</span><span>Python</span></div>
+          <a class="repo" href="https://github.com/lucasmnzs/Estruturacao-de-Agentes-LangChain-LangGraph" target="_blank" rel="noopener">See code on GitHub</a>
+          <a class="repo" href="https://estruturacao-de-agentes-langchain-langgraph.lucca-menezes.workers.dev/" target="_blank" rel="noopener">Play against the agents</a>
+          <p class="repo-note">The game opens in the browser and uses recorded answers from the test. The challenge to fool the team runs live, on a different model whose accuracy has not been measured yet. The game is in Portuguese.</p>
+        </div>
+        <div class="proj-fold" id="pj9">
+          <div class="proj-inner">
+            <dl class="par">
+          <dt>Problem</dt>
+          <dd>A single AI agent reads the complaint, looks up the order, picks the rule and decides. When it gets it wrong, the store pays what it should not, or the customer loses what they were entitled to. The question is whether a team of agents decides better, and whether the gain is worth the wait.</dd>
+          <dt>Approach</dt>
+          <dd>Five agents built with LangGraph and LangChain serve a fictional store with 21 rules: two assign and check the work, three look up the order, find the rule and propose the decision. Code checks each proposal and sends back any that breaks the rules, and hard cases go to a person. Three versions solved the same 135 cases, with the same model running on a local computer.</dd>
+          <dt>Outcome</dt>
+          <dd class="out">Splitting the work into steps took accuracy from 41% to 79%, a difference chance does not explain (p &lt; 0.001). The full team reached 85%, but that extra gain could still be chance and costs another 8.7 seconds per case. The supervisor agent did not prove its worth. The cases are fictional, and everything ran at zero cost.</dd>
+        </dl>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj-item">
+        <h3 class="proj-h">
+          <button class="proj-toggle" type="button" aria-expanded="false" aria-controls="pj8">
+            <span class="proj-tt"><span class="grifavel">Public tender reader that cites the page</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="proj-meta">
+          <p class="proj-ganho"><strong>39 of 49</strong> complete answers on a preliminary test, with the page cited</p>
+          <div class="proj-tags"><span>Generative AI</span><span>RAG</span><span>Python</span><span>Streamlit</span></div>
+          <a class="repo" href="https://github.com/lucasmnzs/RAG-leitor-de-editais" target="_blank" rel="noopener">See code on GitHub</a>
+          <a class="repo" href="https://rag-project-edital-reader.streamlit.app/" target="_blank" rel="noopener">Try the live app</a>
+          <p class="repo-note">The app runs on a free server that sleeps: if it is asleep, just click to wake it up and wait a moment. The app is in Portuguese.</p>
+        </div>
+        <div class="proj-fold" id="pj8">
+          <div class="proj-inner">
+            <dl class="par">
+          <dt>Problem</dt>
+          <dd>A public tender notice runs to dozens of pages, and the rule that disqualifies a company can be on any of them. An AI answering from memory can make things up, and here an answer without a source is useless.</dd>
+          <dt>Approach</dt>
+          <dd>RAG over six Brazilian public tenders: the program finds the passages that deal with the question, and only then does the AI answer, based on them. Amounts and dates come straight from a table, with no AI. The code extracts the original sentence from the tender, checks the numbers in the answer and warns when the government portal and the PDF disagree. The test, with 100 questions and an answer key, was written before the search.</dd>
+          <dt>Outcome</dt>
+          <dd class="out">Live app at zero cost. On the tuning questions, 39 of 49 answers were correct and complete, against 28 with a smaller model that runs on a local computer. This is a preliminary measure: the final test, with 40 questions on tenders the program has never seen, has not been run yet.</dd>
         </dl>
           </div>
         </div>
@@ -358,31 +386,6 @@
           <dd>I built the dashboards end to end. Each municipality gets a score built from several assessment protocols, broken down by dimension, so you see not only the score but where it comes from. On that basis, the dashboard lays out each municipality's development scenario and action plan, starting from where it stands.</dd>
           <dt>Outcome</dt>
           <dd class="out">Managers began comparing municipalities on equal terms and moving from diagnosis to a route: each municipality with its own improvement path, instead of a ranking with no follow-through.</dd>
-        </dl>
-          </div>
-        </div>
-      </article>
-
-      <article class="proj-item">
-        <h3 class="proj-h">
-          <button class="proj-toggle" type="button" aria-expanded="false" aria-controls="pj7">
-            <span class="proj-tt"><span class="grifavel">Natural-language access to analytical data</span></span>
-            <span class="chev" aria-hidden="true"></span>
-          </button>
-        </h3>
-        <div class="proj-meta">
-          <p class="proj-ganho">Automated access to information, with the technical team free for modeling</p>
-          <div class="proj-tags"><span>Generative AI</span><span>LLM / MCP</span><span>Python</span></div>
-        </div>
-        <div class="proj-fold" id="pj7">
-          <div class="proj-inner">
-            <dl class="par">
-          <dt>Problem</dt>
-          <dd>Every business question became a ticket for the data team. The bottleneck wasn't the data — it was the path to it.</dd>
-          <dt>Approach</dt>
-          <dd>A generative AI layer using MCP on top of the analytical database, letting the business side query it in natural language.</dd>
-          <dt>Outcome</dt>
-          <dd class="out">Automated access to analytical information, freeing the technical team for modeling work.</dd>
         </dl>
           </div>
         </div>
