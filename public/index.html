@@ -244,6 +244,34 @@
 
       <article class="proj-item">
         <h3 class="proj-h">
+          <button class="proj-toggle" type="button" aria-expanded="false" aria-controls="pj10">
+            <span class="proj-tt"><span class="grifavel">Rede neural que reconhece a raça de cães e gatos</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="proj-meta">
+          <p class="proj-ganho"><strong>93% de acerto</strong> em 3.669 fotos que a rede nunca tinha visto</p>
+          <div class="proj-tags"><span>Redes neurais</span><span>Visão computacional</span><span>PyTorch</span><span>Python</span></div>
+          <a class="repo" href="https://github.com/lucasmnzs/que-raca-e-essa" target="_blank" rel="noopener">Ver código no GitHub</a>
+          <a class="repo" href="https://que-raca-e-essa.lucca-menezes.workers.dev/" target="_blank" rel="noopener">Testar com uma foto</a>
+          <p class="repo-note">A rede roda dentro do navegador e a foto não sai do seu aparelho. Na primeira foto são baixados 36 MB, então prefira o Wi-Fi.</p>
+        </div>
+        <div class="proj-fold" id="pj10">
+          <div class="proj-inner">
+            <dl class="par">
+          <dt>Problema</dt>
+          <dd>Que bicho é esse, e de que raça? Raças parecidas confundem até gente, e uma rede neural tende a dar uma resposta mesmo quando não conhece o que está na foto. O desafio é acertar a raça e saber dizer “não reconheci”.</dd>
+          <dt>Abordagem</dt>
+          <dd>Transferência de aprendizado: a EfficientNet-B0, uma rede que já tinha aprendido a enxergar formas e texturas em milhões de imagens, foi aproveitada, e só a camada final foi treinada para 37 raças. Ajustar a rede inteira deu praticamente o mesmo acerto e levou 32 minutos, contra cerca de 1. Fotos repetidas saíram do treino para não inflar a nota, e a confiança foi calibrada para a rede só responder quando tem base.</dd>
+          <dt>Resultado</dt>
+          <dd class="out">A raça certa veio na primeira resposta em 93,0% das fotos e entre as três primeiras em 99,2%. Só 2 fotos trocaram cão por gato. Os gatos são mais difíceis: 87,5%, contra 95,6% nos cães. O limite está nas raças fora da lista: o “não reconheci” barrou 27 de 44, e as outras receberam uma raça errada. O acerto com fotos de visitantes ainda não foi medido.</dd>
+        </dl>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj-item">
+        <h3 class="proj-h">
           <button class="proj-toggle" type="button" aria-expanded="false" aria-controls="pj8">
             <span class="proj-tt"><span class="grifavel">Leitor de editais de licitação com citação da página</span></span>
             <span class="chev" aria-hidden="true"></span>
